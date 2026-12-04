@@ -1,0 +1,11 @@
+**/.git
+**/.DS_Store
+**/node_modules
+**/.env
+!backend/.env.example
+backend/dist
+safi-chat/dist
+safi-root-template/template/dist
+safi-root-template/test-results
+safi-root-template/node_modules
+workspace/spas/**/.git

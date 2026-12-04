@@ -4,6 +4,7 @@ import path from 'node:path'
 import {
   exampleFilePath,
   previewOrigin,
+  previewProbeOrigin,
   previewUrl,
   templateDevHint,
 } from './template-registry.ts'
@@ -66,7 +67,7 @@ export async function checkPreviewHealth(
   instanceId?: string,
 ): Promise<PreviewHealth> {
   const origin = previewOrigin(template)
-  const ok = await probeOrigin(origin)
+  const ok = await probeOrigin(previewProbeOrigin(template))
   return {
     ok,
     origin,

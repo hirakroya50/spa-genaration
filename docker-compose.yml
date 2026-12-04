@@ -1,0 +1,17 @@
+services:
+  spa-builder:
+    build: .
+    ports:
+      - "3000:3000"
+      - "5173:5173"
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      PREVIEW_PROBE_HOST: 127.0.0.1
+      WORKSPACE_DIR: /app/workspace
+      SAFI_TEMPLATE_DIR: /app/safi-root-template/template
+    volumes:
+      - ./workspace:/app/workspace
+      - ./safi-root-template/examples:/app/safi-root-template/examples
+    restart: unless-stopped

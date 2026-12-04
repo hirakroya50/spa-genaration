@@ -124,6 +124,15 @@ export function previewOrigin(template: TemplateDefinition): string {
   return `http://${host}:${template.previewPort}`
 }
 
+/** Host browsers cannot reach from inside Docker; defaults to localhost for health probes. */
+export function previewProbeOrigin(template: TemplateDefinition): string {
+  const host =
+    process.env.PREVIEW_PROBE_HOST?.trim() ||
+    process.env.PREVIEW_HOST?.trim() ||
+    'localhost'
+  return `http://${host}:${template.previewPort}`
+}
+
 export function previewUrl(template: TemplateDefinition, instanceId: string): string {
   assertSlug(instanceId, 'instance ID')
   return `${previewOrigin(template)}/?example=${instanceId}`
