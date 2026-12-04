@@ -103,9 +103,9 @@ function displayNameOf(config: unknown): string {
   return 'the site'
 }
 
-function tryCreate(config: unknown): ChatResult {
+function tryCreate(config: unknown, ownerId?: string): ChatResult {
   try {
-    const instance = createInstanceFromConfig(DEFAULT_TEMPLATE_ID, config)
+    const instance = createInstanceFromConfig(DEFAULT_TEMPLATE_ID, config, ownerId)
     return {
       reply: `I put together ${displayNameOf(config)}. Open the preview, then tell me what to change.`,
       configUpdated: true,
@@ -208,6 +208,7 @@ export async function chatBuilder(
   message: string,
   history: ChatTurn[] = [],
   instanceId?: string,
+  ownerId?: string,
 ): Promise<ChatResult> {
   const client = createClient()
   if (!client) {
@@ -225,6 +226,9 @@ export async function chatBuilder(
 
   const existing = instanceId ? getInstance(instanceId) : null
   if (instanceId && !existing) {
+    return { reply: 'Instance not found.', configUpdated: false, created: false }
+  }
+  if (existing && ownerId && existing.ownerId && existing.ownerId !== ownerId) {
     return { reply: 'Instance not found.', configUpdated: false, created: false }
   }
 
@@ -249,7 +253,7 @@ export async function chatBuilder(
     if (parsed.config === undefined) {
       return { reply: 'The model did not include a configuration.', configUpdated: false, created: false }
     }
-    return existing ? trySave(existing.id, parsed.config) : tryCreate(parsed.config)
+    return existing ? trySave(existing.id, parsed.config) : tryCreate(parsed.config, ownerId)
   }
 
   const wantsGenerate = !existing && /\b(generate|create|build|make)\b/i.test(message)
@@ -325,6 +329,7 @@ export async function chatEditInstance(
   instanceId: string,
   message: string,
   history: ChatTurn[] = [],
+  ownerId?: string,
 ): Promise<ChatResult> {
-  return chatBuilder(message, history, instanceId)
+  return chatBuilder(message, history, instanceId, ownerId)
 }

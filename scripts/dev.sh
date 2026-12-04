@@ -10,6 +10,8 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+(cd "$root/safi-chat" && npm run build)
+(cd "$root/safi-chat" && npm run build -- --watch) &
 (cd "$root/backend" && npm run dev) &
 (cd "$root/safi-root-template/template" && npm run dev) &
 (cd "$root/kolkata-coffee-temp/template" && npm run dev) &

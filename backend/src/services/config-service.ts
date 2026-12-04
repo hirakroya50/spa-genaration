@@ -36,6 +36,7 @@ export interface InstanceMeta {
   seedExample: string
   createdAt: string
   updatedAt: string
+  ownerId?: string
   github?: GithubPublishState
 }
 
@@ -102,7 +103,7 @@ function requireTemplate(meta: InstanceMeta): TemplateDefinition {
   return template
 }
 
-export function listInstances(): InstanceRecord[] {
+export function listInstances(ownerId?: string): InstanceRecord[] {
   const root = instancesRoot()
   if (!fs.existsSync(root)) return []
   return fs
@@ -110,7 +111,29 @@ export function listInstances(): InstanceRecord[] {
     .filter((name) => isValidInstanceDir(name))
     .map((id) => getInstance(id))
     .filter((item): item is InstanceRecord => item !== null)
+    .filter((item) => instanceVisibleToOwner(item, ownerId))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
+function instanceVisibleToOwner(instance: InstanceRecord, ownerId?: string): boolean {
+  if (!ownerId) return true
+  return instance.ownerId === ownerId
+}
+
+export function assertInstanceAccess(instanceId: string, ownerId?: string): void {
+  if (!ownerId) return
+  const meta = readMetaIfExists(instanceId)
+  if (!meta) return
+  if (meta.ownerId !== ownerId) {
+    const err = new Error('Instance not found')
+    ;(err as Error & { status: number }).status = 404
+    throw err
+  }
+}
+
+function readMetaIfExists(instanceId: string): InstanceMeta | null {
+  if (!fs.existsSync(metaPath(instanceId))) return null
+  return readMeta(instanceId)
 }
 
 function isValidInstanceDir(name: string): boolean {
@@ -140,7 +163,11 @@ export function getDraft(instanceId: string): unknown {
   return JSON.parse(fs.readFileSync(draftPath(instanceId), 'utf8'))
 }
 
-export function createInstance(templateId: string, seedExample?: string): InstanceRecord {
+export function createInstance(
+  templateId: string,
+  seedExample?: string,
+  ownerId?: string,
+): InstanceRecord {
   const template = getTemplate(templateId)
   if (!template) {
     throw new Error(`Unknown template: ${templateId}`)
@@ -162,6 +189,7 @@ export function createInstance(templateId: string, seedExample?: string): Instan
     seedExample: seed,
     createdAt: now,
     updatedAt: now,
+    ...(ownerId ? { ownerId } : {}),
   }
 
   persistNewInstance(id, meta, template, config)
@@ -197,7 +225,11 @@ function toRecord(meta: InstanceMeta, template: TemplateDefinition): InstanceRec
   }
 }
 
-export function createInstanceFromConfig(templateId: string, config: unknown): InstanceRecord {
+export function createInstanceFromConfig(
+  templateId: string,
+  config: unknown,
+  ownerId?: string,
+): InstanceRecord {
   const template = getTemplate(templateId)
   if (!template) {
     throw new Error(`Unknown template: ${templateId}`)
@@ -218,10 +250,24 @@ export function createInstanceFromConfig(templateId: string, config: unknown): I
     seedExample: 'generated',
     createdAt: now,
     updatedAt: now,
+    ...(ownerId ? { ownerId } : {}),
   }
 
   persistNewInstance(id, meta, template, config)
   return toRecord(meta, template)
+}
+
+export function assignInstanceOwner(instanceId: string, ownerId: string): InstanceRecord {
+  assertSlug(instanceId, 'instance ID')
+  if (!fs.existsSync(metaPath(instanceId))) {
+    throw new Error('Instance not found')
+  }
+  const meta = readMeta(instanceId)
+  if (meta.ownerId) return toRecord(meta, requireTemplate(meta))
+  const template = requireTemplate(meta)
+  const updated: InstanceMeta = { ...meta, ownerId, updatedAt: new Date().toISOString() }
+  atomicWriteJsonFile(metaPath(instanceId), updated)
+  return toRecord(updated, template)
 }
 
 export function getMessages(instanceId: string): ChatTurn[] {

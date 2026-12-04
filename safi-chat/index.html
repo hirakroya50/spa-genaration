@@ -3,75 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SAFI</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>SAFI Studio</title>
   </head>
   <body>
-    <div class="app" id="app">
-      <aside class="rail" aria-label="Workspace">
-        <a class="brand" href="#/">SAFI</a>
-        <a class="rail-btn primary" href="#/" id="new-chat-link">New chat</a>
-        <a class="rail-btn" href="#/instances" id="instances-link">Instances</a>
-      </aside>
-
-      <div class="stage">
-        <section class="view chat-view" id="chat-view">
-          <header class="stage-bar">
-            <p class="stage-title" id="stage-title">New chat</p>
-            <div class="stage-actions">
-              <button type="button" class="ghost" id="toggle-preview-btn" hidden>Hide preview</button>
-            </div>
-          </header>
-
-          <div class="workspace" id="workspace">
-            <div class="chat-pane">
-              <div id="empty-state" class="empty-state">
-                <p class="empty-kicker">Site builder</p>
-                <h1>What should we make?</h1>
-                <p class="empty-copy">Describe the shop, studio, or page. I’ll ask a few questions, then generate a live preview.</p>
-              </div>
-              <div id="chat-log" class="chat-log" role="log" aria-live="polite" hidden></div>
-              <form id="chat-form" class="composer">
-                <label class="sr-only" for="chat-input">Message</label>
-                <textarea
-                  id="chat-input"
-                  rows="1"
-                  placeholder="Describe the site you want…"
-                ></textarea>
-                <button type="submit" class="primary" id="send-btn">Send</button>
-              </form>
-            </div>
-
-            <aside class="preview-pane" id="preview-pane" hidden>
-              <div class="preview-toolbar">
-                <div class="preview-meta">
-                  <p id="preview-url" class="meta"></p>
-                  <p id="spa-path" class="meta" hidden></p>
-                  <p id="github-url" class="meta" hidden></p>
-                </div>
-                <div class="preview-actions">
-                  <button type="button" class="ghost" id="reload-preview-btn">Reload</button>
-                  <button type="button" class="ghost" id="git-push-btn">Git push</button>
-                </div>
-              </div>
-              <p id="preview-health" class="meta health" hidden></p>
-              <iframe id="preview-frame" title="SPA preview" class="preview-frame"></iframe>
-            </aside>
-          </div>
-        </section>
-
-        <section class="view instances-view" id="instances-view" hidden>
-          <header class="stage-bar">
-            <p class="stage-title">Instances</p>
-          </header>
-          <div class="instances-body">
-            <p class="empty-copy" id="instances-empty" hidden>No sites yet. Start a chat and I’ll create one when it’s ready.</p>
-            <ul id="instance-list" class="instance-list"></ul>
-          </div>
-        </section>
-      </div>
-    </div>
-    <p id="status" class="status" role="status"></p>
-    <script src="app.js" type="module"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
