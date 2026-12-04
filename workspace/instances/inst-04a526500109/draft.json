@@ -1,0 +1,85 @@
+{
+  "appId": "kolkata-coffee",
+  "displayName": "Kolkata Coffee",
+  "subtitle": "Your cozy coffee stop in Kolkata",
+  "palette": {
+    "primary": "#8B4513",
+    "background": "#F5F5DC"
+  },
+  "intro": "Enjoy a variety of coffee and delicious snacks at Kolkata Coffee.",
+  "about": "Kolkata Coffee is your go-to place for a cozy coffee experience. We serve a rich selection of cold and hot coffees, along with mouth-watering pastries and sandwiches. Whether you're looking for a quick snack or a place to relax with a book, we have something for everyone.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Our Offerings",
+    "about": "About Us",
+    "contact": "Contact Us"
+  },
+  "highlights": [
+    {
+      "label": "Coffee Varieties",
+      "value": "Cold, Hot, Black"
+    },
+    {
+      "label": "Pastries",
+      "value": "Freshly Baked"
+    },
+    {
+      "label": "Snacks",
+      "value": "Savory Options"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Cold Coffee",
+      "detail": "Refreshing iced coffee served with cream."
+    },
+    {
+      "title": "Hot Coffee",
+      "detail": "Rich and aromatic brewed coffee."
+    },
+    {
+      "title": "Black Coffee",
+      "detail": "Pure coffee without any additives."
+    },
+    {
+      "title": "Pastries",
+      "detail": "A variety of sweet treats to accompany your coffee."
+    },
+    {
+      "title": "Sandwiches",
+      "detail": "Tasty sandwiches made with fresh ingredients."
+    },
+    {
+      "title": "Snacks & Biscuits",
+      "detail": "A selection of savory snacks and biscuits."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "hirakroya50@gmail.com",
+      "href": "mailto:hirakroya50@gmail.com"
+    }
+  ],
+  "primaryAction": {
+    "label": "Contact Us",
+    "href": "#contact"
+  }
+}

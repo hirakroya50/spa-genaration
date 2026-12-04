@@ -1,0 +1,15 @@
+{
+  "id": "inst-04a526500109",
+  "templateId": "safi-root",
+  "seedExample": "generated",
+  "createdAt": "2026-12-04T21:11:46.518Z",
+  "updatedAt": "2026-12-04T21:16:19.995Z",
+  "ownerId": "a522e178-9ebd-4a6d-acb2-32790f0da02b",
+  "github": {
+    "owner": "Org-03-LotusAI",
+    "repo": "safi-kolkata-coffee",
+    "branch": "main",
+    "htmlUrl": "https://github.com/Org-03-LotusAI/safi-kolkata-coffee",
+    "pushedAt": "2026-12-04T21:16:19.994Z"
+  }
+}
