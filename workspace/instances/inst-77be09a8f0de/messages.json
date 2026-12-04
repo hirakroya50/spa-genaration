@@ -1,0 +1,10 @@
+[
+  {
+    "role": "user",
+    "content": "build a coffee sop"
+  },
+  {
+    "role": "assistant",
+    "content": "I put together Coffee Haven. Open the preview, then tell me what to change."
+  }
+]

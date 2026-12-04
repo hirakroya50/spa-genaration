@@ -1,0 +1,124 @@
+{
+  "appId": "addabaari-kolkata",
+  "displayName": "Addabaari",
+  "bengaliName": "আড্ডাবাড়ি",
+  "subtitle": "A Kolkata coffee adda",
+  "tagline": "আড্ডা, কফি, আর কলকাতা",
+  "taglineEnglish": "Coffee, conversation, and a little Kolkata",
+  "palette": {
+    "primary": "#C87941",
+    "background": "#0F0D0B"
+  },
+  "intro": "Slow-brewed coffee, something warm from the oven, and the kind of corner table where a quick cup turns into an afternoon.",
+  "about": "Addabaari is a sample storefront for a neighbourhood coffee room shaped by Kolkata’s adda culture. The menu, hours, and address on this page are placeholders until the shop supplies the real details.",
+  "navigation": [
+    {
+      "label": "Menu",
+      "href": "#offerings"
+    },
+    {
+      "label": "Our story",
+      "href": "#about"
+    },
+    {
+      "label": "Visit",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Menu",
+    "about": "Our story",
+    "contact": "Visit"
+  },
+  "highlights": [
+    {
+      "label": "Roast",
+      "value": "Small batch"
+    },
+    {
+      "label": "Bake",
+      "value": "From the oven"
+    },
+    {
+      "label": "Adda",
+      "value": "All afternoon"
+    }
+  ],
+  "offerings": [
+    {
+      "meta": "Filter",
+      "title": "House espresso",
+      "detail": "A short, syrupy pull with cocoa, dried fruit, and a clean finish.",
+      "price": 15000,
+      "image": "espresso"
+    },
+    {
+      "meta": "Filter",
+      "title": "Shonar Bangla filter",
+      "detail": "Slow-dripped filter coffee, served hot with a little jaggery on the side.",
+      "price": 18000,
+      "image": "filter"
+    },
+    {
+      "meta": "Milk",
+      "title": "Nolen gur latte",
+      "detail": "Espresso, steamed milk, and date-palm jaggery when the season allows.",
+      "price": 28000,
+      "image": "latte"
+    },
+    {
+      "meta": "Cold",
+      "title": "Gondhoraj cold brew",
+      "detail": "Twelve-hour cold brew lifted with gondhoraj lime and a crack of black salt.",
+      "price": 26000,
+      "image": "coldbrew"
+    },
+    {
+      "meta": "Tea",
+      "title": "Adda masala chai",
+      "detail": "A small pot of strong chai with cardamom, ginger, and clove.",
+      "price": 12000,
+      "image": "cups"
+    },
+    {
+      "meta": "Bake",
+      "title": "Butter croissant",
+      "detail": "Laminated overnight, baked before the doors open, and gone by noon.",
+      "price": 18000,
+      "image": "pastry"
+    },
+    {
+      "meta": "Bake",
+      "title": "Chocolate loaf",
+      "detail": "Dark cocoa and a little salt. Sliced warm if you ask.",
+      "price": 20000,
+      "image": "pastry"
+    },
+    {
+      "meta": "Beans",
+      "title": "Bengal roast, 250g",
+      "detail": "A medium-dark roast for filter or moka pot, ground to order.",
+      "price": 52000,
+      "image": "beans"
+    }
+  ],
+  "contact": [
+    {
+      "label": "Address",
+      "value": "Address to be confirmed · Kolkata"
+    },
+    {
+      "label": "Hours",
+      "value": "Tuesday–Sunday · 8am–10pm (sample)"
+    },
+    {
+      "label": "Email",
+      "value": "hello@addabaari.example",
+      "href": "mailto:hello@addabaari.example"
+    }
+  ],
+  "primaryAction": {
+    "label": "See the menu",
+    "href": "#offerings"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "appId": "pune-flour-fire",
+  "displayName": "Bakery in Pune",
+  "subtitle": "Neighbourhood bakery, baked before dawn.",
+  "palette": {
+    "primary": "white",
+    "background": "#F0E1D2"
+  },
+  "intro": "Welcome to Pune Flour & Fire, a delightful bakery in Koregaon Park offering freshly baked goods.",
+  "about": "At Pune Flour & Fire, we believe in the magic of fresh ingredients and the art of baking. Our offerings, from soft pav to creamy rolls and savory snacks, are made with love and care every day. Visit us to feel the warmth of our neighbourhood bakery, where everything is baked before dawn to bring you the best from our ovens.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Our Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About Us",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Our Offerings",
+    "about": "About Us",
+    "contact": "Get in Touch"
+  },
+  "highlights": [
+    {
+      "label": "Same-Day Bread",
+      "value": "Freshly baked every morning"
+    },
+    {
+      "label": "Vegetarian Snacks",
+      "value": "Delicious, wholesome treats"
+    },
+    {
+      "label": "Filter Coffee",
+      "value": "Daily brewed for you"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Pav",
+      "detail": "Soft, fluffy, and made daily to accompany your meals."
+    },
+    {
+      "title": "Cream Rolls",
+      "detail": "Rich cream-filled rolls that melt in your mouth."
+    },
+    {
+      "title": "Veg Puffs",
+      "detail": "Crispy and savory, perfect for snacks."
+    },
+    {
+      "title": "Daily Filter Coffee",
+      "detail": "Aromatic and refreshing, just like home."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "hello@puneflour.example",
+      "href": "mailto:hello@puneflour.example"
+    }
+  ],
+  "primaryAction": {
+    "label": "Visit Us",
+    "href": "#contact"
+  }
+}

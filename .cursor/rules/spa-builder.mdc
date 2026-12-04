@@ -1,0 +1,41 @@
+
+---
+description: Architecture and safety rules for SAFI SPA Builder
+alwaysApply: true
+---
+
+# SPA Builder Rules
+
+Use the existing React templates as the source of UI components.
+
+Before implementing a feature:
+- Inspect relevant files and existing behavior.
+- Identify the JSON configuration format.
+- Identify how each template loads its JSON.
+- Identify supported preview URLs.
+- Do not invent unsupported fields or routes.
+
+Backend responsibilities:
+- Validate template IDs and SPA instance IDs.
+- Restrict file access to configured workspace directories.
+- Validate JSON with Ajv before saving.
+- Use atomic writes for configuration changes.
+- Keep AI model responses separate from filesystem operations.
+
+AI responsibilities:
+- Understand user requests.
+- Propose changes only to approved JSON fields.
+- Use backend tools for configuration changes.
+- Never claim a file was updated until the tool succeeds.
+
+Preview responsibilities:
+- Display the selected SPA instance.
+- Support draft configuration updates.
+- Do not publish a draft automatically.
+
+Code quality:
+- Prefer simple TypeScript modules.
+- Handle errors explicitly.
+- Keep API routes thin.
+- Put filesystem operations in services.
+- Do not add unnecessary frameworks or databases.

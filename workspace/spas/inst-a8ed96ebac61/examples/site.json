@@ -1,0 +1,76 @@
+{
+  "appId": "hia-coffee",
+  "displayName": "Hia Coffee",
+  "subtitle": "Sort the time, take a break, take a coffee.",
+  "palette": {
+    "primary": "black",
+    "background": "white"
+  },
+  "intro": "Welcome to Hia Coffee, your go-to place for the finest cold coffee.",
+  "about": "At Hia Coffee, we take pride in brewing the best cold coffee in town. Relax and enjoy your break with us.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Our Specialties",
+    "about": "About Us",
+    "contact": "Get in Touch"
+  },
+  "highlights": [
+    {
+      "label": "Specialty",
+      "value": "Cold Coffee"
+    },
+    {
+      "label": "Location",
+      "value": "123 Brew St."
+    },
+    {
+      "label": "Open Hours",
+      "value": "8 AM - 8 PM"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Iced Americano",
+      "detail": "A refreshing blend of espresso and water served cold."
+    },
+    {
+      "title": "Cold Brew",
+      "detail": "Slow-steeped coffee for a smooth, rich flavor."
+    },
+    {
+      "title": "Iced Latte",
+      "detail": "Rich espresso poured over cold milk and ice."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "mailto:contact@hiacoffee.com"
+    },
+    {
+      "label": "Phone",
+      "value": "tel:+1234567890"
+    }
+  ],
+  "primaryAction": {
+    "label": "Order Now",
+    "href": "#offerings"
+  }
+}

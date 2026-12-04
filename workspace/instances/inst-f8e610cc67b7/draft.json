@@ -1,0 +1,78 @@
+{
+  "appId": "hirak-coffee-shop",
+  "displayName": "Hirak",
+  "subtitle": "Specializing in Cold Coffee",
+  "palette": {
+    "primary": "#ff69b4",
+    "background": "#ffffff"
+  },
+  "intro": "Welcome to Hirak, your go-to destination for refreshing cold coffee.",
+  "about": "At Hirak, we take pride in serving the finest cold coffee made with ethically sourced beans. Enjoy a relaxing ambiance while savoring our delicious drinks, crafted to perfection just for you.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "menu",
+    "about": "our story",
+    "contact": "get in touch"
+  },
+  "highlights": [
+    {
+      "label": "Best Seller",
+      "value": "Iced Latte"
+    },
+    {
+      "label": "New Flavor",
+      "value": "Vanilla Cold Brew"
+    },
+    {
+      "label": "Happy Hour",
+      "value": "2pm - 4pm"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Iced Vanilla Latte",
+      "detail": "Rich espresso blended with creamy vanilla and iced milk."
+    },
+    {
+      "title": "Cold Brew",
+      "detail": "Smooth and refreshing cold brew coffee, brewed for 12 hours."
+    },
+    {
+      "title": "Iced Mocha",
+      "detail": "Chocolatey goodness with espresso and cold milk."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "contact@hirak.com",
+      "href": "mailto:contact@hirak.com"
+    },
+    {
+      "label": "Phone",
+      "value": "+1234567890",
+      "href": "tel:+1234567890"
+    }
+  ],
+  "primaryAction": {
+    "label": "Order Now",
+    "href": "#offerings"
+  }
+}
