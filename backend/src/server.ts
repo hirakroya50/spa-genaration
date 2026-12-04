@@ -290,10 +290,16 @@ function sendError(res: express.Response, error: unknown, fallbackStatus = 400):
   res.status(status).json({ error: message })
 }
 
+function publicHostForLogs(): string {
+  const fromEnv = process.env.PUBLIC_HOST?.trim() || process.env.PREVIEW_HOST?.trim()
+  return fromEnv || 'localhost'
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const host = publicHostForLogs()
   app.listen(port, () => {
-    console.log(`SPA builder API on http://localhost:${port}`)
-    console.log(`Chat UI at http://localhost:${port}/`)
+    console.log(`SPA builder API on http://${host}:${port}`)
+    console.log(`Chat UI at http://${host}:${port}/`)
   })
 }
 
