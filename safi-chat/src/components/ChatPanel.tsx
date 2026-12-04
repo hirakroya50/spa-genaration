@@ -117,7 +117,7 @@ export function ChatPanel(props: {
       data-new-chat={isNewChat ? 'true' : undefined}
     >
       <BuilderChatRuntime
-        key={props.instanceId ?? 'new'}
+        key={`${props.instanceId ?? 'new'}-${props.initialMessages.length}`}
         isNewChat={isNewChat}
         {...props}
       />

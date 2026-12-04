@@ -117,6 +117,7 @@ export function listInstances(ownerId?: string): InstanceRecord[] {
 
 function instanceVisibleToOwner(instance: InstanceRecord, ownerId?: string): boolean {
   if (!ownerId) return true
+  if (!instance.ownerId) return true
   return instance.ownerId === ownerId
 }
 
@@ -124,6 +125,10 @@ export function assertInstanceAccess(instanceId: string, ownerId?: string): void
   if (!ownerId) return
   const meta = readMetaIfExists(instanceId)
   if (!meta) return
+  if (!meta.ownerId) {
+    assignInstanceOwner(instanceId, ownerId)
+    return
+  }
   if (meta.ownerId !== ownerId) {
     const err = new Error('Instance not found')
     ;(err as Error & { status: number }).status = 404

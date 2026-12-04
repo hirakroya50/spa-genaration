@@ -1,0 +1,65 @@
+{
+  "appId": "mywebsite",
+  "displayName": "Your Website Name",
+  "subtitle": "A short description of your services",
+  "palette": {
+    "primary": "#ffffff",
+    "background": "#ecf0f1"
+  },
+  "intro": "Welcome to our website!",
+  "about": "We offer a range of services tailored to your needs.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About Us",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Services",
+    "about": "About Us",
+    "contact": "Contact Us"
+  },
+  "highlights": [
+    {
+      "label": "Service 1",
+      "value": "Description of service 1"
+    },
+    {
+      "label": "Service 2",
+      "value": "Description of service 2"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Service A",
+      "detail": "Detail about service A."
+    },
+    {
+      "title": "Service B",
+      "detail": "Detail about service B."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "example@email.com",
+      "href": "mailto:example@email.com"
+    }
+  ],
+  "primaryAction": {
+    "label": "Get Started",
+    "href": "#offerings"
+  }
+}

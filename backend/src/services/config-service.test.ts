@@ -3,11 +3,13 @@ import fs from 'node:fs'
 import { test } from 'node:test'
 
 import {
+  assertInstanceAccess,
   createInstance,
   createInstanceFromConfig,
   deleteInstance,
   getDraft,
   getInstance,
+  listInstances,
   saveDraft,
 } from './config-service.ts'
 import { exampleFilePath, getTemplate } from './template-registry.ts'
@@ -75,4 +77,16 @@ test('createInstanceFromConfig saves generated JSON without a seed file', () => 
 
 test('createInstanceFromConfig rejects invalid JSON', () => {
   assert.throws(() => createInstanceFromConfig('safi-root', { displayName: 'Nope' }), /required|must/i)
+})
+
+test('legacy instances without owner appear in list and claim on first access', () => {
+  const instance = createInstance('safi-root', 'coffee')
+  try {
+    assert.equal(listInstances('user-a').some((row) => row.id === instance.id), true)
+    assertInstanceAccess(instance.id, 'user-a')
+    assert.equal(getInstance(instance.id)?.ownerId, 'user-a')
+    assert.equal(listInstances('user-b').some((row) => row.id === instance.id), false)
+  } finally {
+    deleteInstance(instance.id)
+  }
 })

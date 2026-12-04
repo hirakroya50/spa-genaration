@@ -1,0 +1,78 @@
+{
+  "appId": "riverbend-pet-grooming",
+  "displayName": "Riverbend Pet Grooming",
+  "subtitle": "Welcome to Riverbend - Seattle's friendliest groomers.",
+  "palette": {
+    "primary": "#008080",
+    "background": "#ffffff"
+  },
+  "intro": "At Riverbend Pet Grooming, we provide pampering services for your furry friends right at your door.",
+  "about": "Located in Seattle, Riverbend Pet Grooming specializes in ensuring your pets look and feel their best. With our experienced groomers and caring approach, we offer top-notch services to keep your pets happy and healthy.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Services",
+      "href": "#offerings"
+    },
+    {
+      "label": "About Us",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Services",
+    "about": "About Us",
+    "contact": "Contact"
+  },
+  "highlights": [
+    {
+      "label": "Baths",
+      "value": "Gentle cleaning for all breeds."
+    },
+    {
+      "label": "Nail Trims",
+      "value": "Expert nail care for comfort."
+    },
+    {
+      "label": "Mobile Grooming",
+      "value": "Convenient service at your home."
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Bathing Services",
+      "detail": "Our bathing service includes a thorough clean, perfect for removing dirt and odors."
+    },
+    {
+      "title": "Nail Trimming",
+      "detail": "Quick and painless nail trimming for your pet's comfort and safety."
+    },
+    {
+      "title": "Mobile Grooming",
+      "detail": "We bring our grooming services to your location, making it easier for you and your pet."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "info@riverbendpetgrooming.com",
+      "href": "mailto:info@riverbendpetgrooming.com"
+    },
+    {
+      "label": "Phone",
+      "value": "+1 (555) 123-4567",
+      "href": "tel:+15551234567"
+    }
+  ],
+  "primaryAction": {
+    "label": "Schedule a Service",
+    "href": "#offerings"
+  }
+}

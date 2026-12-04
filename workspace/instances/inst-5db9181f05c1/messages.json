@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "content": "Create a website for Riverbend Pet Grooming in Seattle. Friendly, teal accents. Services: baths, nail trims, mobile grooming. Generate now."
+  },
+  {
+    "role": "assistant",
+    "content": "I put together Riverbend Pet Grooming. Open the preview, then tell me what to change."
+  },
+  {
+    "role": "user",
+    "content": "Change the hero headline to Welcome to Riverbend - Seattle's friendliest groomers."
+  },
+  {
+    "role": "assistant",
+    "content": "Updated Riverbend Pet Grooming. The preview should refresh."
+  }
+]

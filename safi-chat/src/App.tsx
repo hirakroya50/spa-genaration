@@ -93,6 +93,9 @@ export default function App() {
       if (created) {
         history.replaceState(null, '', `#/i/${instance.id}`)
         setRouteId(instance.id)
+        void loadInstance(instance.id)
+          .then((data) => setMessages(data.messages))
+          .catch(() => {})
       }
       refreshInstances().catch(() => {})
     },
