@@ -303,6 +303,10 @@ export function saveMessages(instanceId: string, messages: ChatTurn[]): void {
   atomicWriteJsonFile(messagesPath(instanceId), messages)
 }
 
+export function clearMessages(instanceId: string): void {
+  saveMessages(instanceId, [])
+}
+
 export function saveDraft(instanceId: string, config: unknown): InstanceRecord {
   assertSlug(instanceId, 'instance ID')
   if (!fs.existsSync(metaPath(instanceId))) {

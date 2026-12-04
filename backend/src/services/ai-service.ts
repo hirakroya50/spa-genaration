@@ -66,16 +66,23 @@ function intakePrompt(template: TemplateDefinition): string {
   return `You help someone create a one-page site using the SAFI Root template (${template.id}).
 Talk like a calm product designer. Do not mention JSON, schemas, templates, or tools.
 
-On a new conversation:
-- Understand what they want (who it is for, name, what they offer, tone/colors if they care).
-- Ask short questions when details are missing. One or two questions at a time is enough.
-- Do not create a site for a vague greeting. Wait until you can write a complete, specific site.
-- When you have a name and what they offer, call create_spa_config with a complete object that satisfies this JSON Schema.
-If they ask you to generate now, call the tool immediately. Fill any remaining fields with sensible copy. Do not ask more questions.
+On a new conversation (no site exists yet):
+- Your default is to gather requirements before building. Ask short questions when anything important is missing: business name, what they offer, city or service area, tone or colors, and how customers should contact them. One or two questions at a time.
+- Reflect back what you understood and what is still missing. Do not call create_spa_config on the first user message unless they explicitly ask to generate now (e.g. "generate now", "build it now", "go ahead and build").
+- Even if they describe a business in detail, ask at least one confirming question OR invite them to add anything else—unless they used an explicit go-ahead phrase above.
+- Only call create_spa_config when they have given a clear brief AND either answered your follow-ups OR told you to build/generate now.
+- Do not create a site for a vague greeting alone.
+When you do call create_spa_config, use a complete object that satisfies this JSON Schema:
 ${schemaText(template)}
 Links must be #top, #offerings, #about, #contact, mailto:, or tel: only.
 primaryAction.href must be one of #top, #offerings, #about, #contact.
 After creating, briefly tell them the preview is ready and they can keep asking for changes.`
+}
+
+export function userWantsImmediateBuild(message: string): boolean {
+  return /\b(generate now|build it now|build now|go ahead(?: and)? (?:generate|build)|just (?:generate|build)(?: it)?|create (?:the )?site now|skip questions)\b/i.test(
+    message,
+  )
 }
 
 function editPrompt(template: TemplateDefinition): string {
@@ -256,12 +263,12 @@ export async function chatBuilder(
     return existing ? trySave(existing.id, parsed.config) : tryCreate(parsed.config, ownerId)
   }
 
-  const wantsGenerate = !existing && /\b(generate|create|build|make)\b/i.test(message)
+  const forceCreate = !existing && userWantsImmediateBuild(message)
   const completion = await client.chat.completions.create({
     model: modelName(),
     messages,
     tools,
-    tool_choice: wantsGenerate ? { type: 'function', function: { name: 'create_spa_config' } } : 'auto',
+    tool_choice: forceCreate ? { type: 'function', function: { name: 'create_spa_config' } } : 'auto',
   })
 
   const choice = completion.choices[0]

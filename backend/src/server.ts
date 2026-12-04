@@ -12,6 +12,7 @@ import { getAuthPublicConfig } from './services/auth-service.ts'
 import { chatBuilder, chatEditInstance } from './services/ai-service.ts'
 import {
   assertInstanceAccess,
+  clearMessages,
   createInstance,
   deleteInstance,
   ensureInstanceSpa,
@@ -180,6 +181,21 @@ app.delete('/api/instances/:instanceId', requireAuth, (req: AuthedRequest, res) 
     const instanceId = instanceParam(req.params.instanceId)
     assertInstanceAccess(instanceId, req.userId)
     deleteInstance(instanceId)
+    res.status(204).end()
+  } catch (error) {
+    sendError(res, error)
+  }
+})
+
+app.delete('/api/instances/:instanceId/messages', requireAuth, (req: AuthedRequest, res) => {
+  try {
+    const instanceId = instanceParam(req.params.instanceId)
+    assertInstanceAccess(instanceId, req.userId)
+    if (!getInstance(instanceId)) {
+      res.status(404).json({ error: 'Instance not found' })
+      return
+    }
+    clearMessages(instanceId)
     res.status(204).end()
   } catch (error) {
     sendError(res, error)

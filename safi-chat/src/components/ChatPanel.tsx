@@ -9,6 +9,7 @@ import {
 import { useMemo, useRef } from 'react'
 
 import { BuilderWelcome } from '@/components/BuilderWelcome'
+import { ChatHistorySkeleton } from '@/components/ChatHistorySkeleton'
 import { Thread } from '@/components/assistant-ui/elements/thread.aui'
 import { sendChat } from '@/lib/api'
 import type { ChatTurn, InstanceSummary } from '@/lib/types'
@@ -97,9 +98,11 @@ function BuilderChatRuntime({
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <Thread
-        components={isNewChat ? { Welcome: BuilderWelcome } : undefined}
-      />
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <Thread
+          components={isNewChat ? { Welcome: BuilderWelcome } : undefined}
+        />
+      </div>
     </AssistantRuntimeProvider>
   )
 }
@@ -107,20 +110,31 @@ function BuilderChatRuntime({
 export function ChatPanel(props: {
   instanceId: string | null
   initialMessages: ChatTurn[]
+  historyLoading?: boolean
+  threadEpoch?: number
   onInstance: (instance: InstanceSummary, created: boolean) => void
   onStatus: (text: string) => void
 }) {
   const isNewChat = !props.instanceId && props.initialMessages.length === 0
+  const waitingForHistory = Boolean(props.instanceId && props.historyLoading)
+
   return (
     <div
       className="flex h-full min-h-0 min-w-0 flex-1 flex-col"
       data-new-chat={isNewChat ? 'true' : undefined}
     >
-      <BuilderChatRuntime
-        key={`${props.instanceId ?? 'new'}-${props.initialMessages.length}`}
-        isNewChat={isNewChat}
-        {...props}
-      />
+      {waitingForHistory ? (
+        <ChatHistorySkeleton />
+      ) : (
+        <BuilderChatRuntime
+          key={`${props.instanceId ?? 'new'}-${props.threadEpoch ?? 0}`}
+          isNewChat={isNewChat}
+          instanceId={props.instanceId}
+          initialMessages={props.initialMessages}
+          onInstance={props.onInstance}
+          onStatus={props.onStatus}
+        />
+      )}
     </div>
   )
 }

@@ -67,3 +67,11 @@ export async function previewStatus(instanceId: string): Promise<{
 }> {
   return api(`/api/instances/${instanceId}/preview-status`)
 }
+
+export async function clearChatHistory(instanceId: string): Promise<void> {
+  await api(`/api/instances/${instanceId}/messages`, { method: 'DELETE' })
+}
+
+export async function deleteProject(instanceId: string): Promise<void> {
+  await api(`/api/instances/${instanceId}`, { method: 'DELETE' })
+}

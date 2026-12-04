@@ -1,14 +1,15 @@
 import { Loader2Icon } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { AuthDialog } from '@/components/AuthDialog'
 import { ChatPanel } from '@/components/ChatPanel'
 import { LandingPage } from '@/components/LandingPage'
 import { PreviewPane } from '@/components/PreviewPane'
+import { ProjectActions } from '@/components/ProjectActions'
 import { Sidebar } from '@/components/Sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAuth } from '@/lib/auth'
-import { listInstances, loadInstance } from '@/lib/api'
+import { clearChatHistory, deleteProject, listInstances, loadInstance } from '@/lib/api'
 import type { ChatTurn, InstanceSummary } from '@/lib/types'
 
 export default function App() {
@@ -19,6 +20,9 @@ export default function App() {
   const [previewOpen, setPreviewOpen] = useState(true)
   const [status, setStatus] = useState('')
   const [routeId, setRouteId] = useState<string | null>(null)
+  const [historyLoading, setHistoryLoading] = useState(false)
+  const [threadEpoch, setThreadEpoch] = useState(0)
+  const loadSeq = useRef(0)
 
   const refreshInstances = useCallback(async () => {
     if (!session) {
@@ -30,12 +34,21 @@ export default function App() {
   }, [session])
 
   const openInstance = useCallback(async (instanceId: string) => {
-    const data = await loadInstance(instanceId)
-    setCurrent(data.instance)
-    setMessages(data.messages)
-    setPreviewOpen(true)
-    setRouteId(instanceId)
-    history.replaceState(null, '', `#/i/${instanceId}`)
+    const seq = ++loadSeq.current
+    setHistoryLoading(true)
+    setMessages([])
+    try {
+      const data = await loadInstance(instanceId)
+      if (seq !== loadSeq.current) return
+      setCurrent(data.instance)
+      setMessages(data.messages)
+      setThreadEpoch((value) => value + 1)
+      setPreviewOpen(true)
+      setRouteId(instanceId)
+      history.replaceState(null, '', `#/i/${instanceId}`)
+    } finally {
+      if (seq === loadSeq.current) setHistoryLoading(false)
+    }
   }, [])
 
   const startNewChat = useCallback(() => {
@@ -93,14 +106,28 @@ export default function App() {
       if (created) {
         history.replaceState(null, '', `#/i/${instance.id}`)
         setRouteId(instance.id)
-        void loadInstance(instance.id)
-          .then((data) => setMessages(data.messages))
-          .catch(() => {})
       }
       refreshInstances().catch(() => {})
     },
     [refreshInstances],
   )
+
+  const handleClearChat = useCallback(async () => {
+    if (!current) return
+    await clearChatHistory(current.id)
+    setMessages([])
+    setThreadEpoch((value) => value + 1)
+    setStatus('Chat history cleared')
+  }, [current])
+
+  const handleDeleteProject = useCallback(async () => {
+    if (!current) return
+    const id = current.id
+    await deleteProject(id)
+    startNewChat()
+    await refreshInstances()
+    setStatus('Project deleted')
+  }, [current, refreshInstances, startNewChat])
 
   if (!ready) {
     return (
@@ -157,27 +184,35 @@ export default function App() {
                 </p>
               </div>
               {current ? (
-                <button
-                  type="button"
-                  className="text-primary hover:text-primary/80 shrink-0 rounded-lg border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-medium transition-colors"
-                  onClick={() => setPreviewOpen((value) => !value)}
-                >
-                  {previewOpen ? 'Hide preview' : 'Show preview'}
-                </button>
+                <div className="flex shrink-0 items-center gap-1">
+                  <ProjectActions
+                    onClearChat={handleClearChat}
+                    onDeleteProject={handleDeleteProject}
+                  />
+                  <button
+                    type="button"
+                    className="text-primary hover:text-primary/80 rounded-lg border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-medium transition-colors"
+                    onClick={() => setPreviewOpen((value) => !value)}
+                  >
+                    {previewOpen ? 'Hide preview' : 'Show preview'}
+                  </button>
+                </div>
               ) : null}
             </header>
           ) : null}
           <div
             className={
               current && previewOpen
-                ? 'grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2'
+                ? 'grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2 [&>*]:min-h-0'
                 : 'min-h-0 flex-1'
             }
           >
-            <section className="relative flex min-h-0 min-w-0 flex-col">
+            <section className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
               <ChatPanel
                 instanceId={current?.id ?? null}
                 initialMessages={messages}
+                historyLoading={historyLoading}
+                threadEpoch={threadEpoch}
                 onInstance={handleInstance}
                 onStatus={setStatus}
               />

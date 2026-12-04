@@ -4,13 +4,16 @@ import { test } from 'node:test'
 
 import {
   assertInstanceAccess,
+  clearMessages,
   createInstance,
   createInstanceFromConfig,
   deleteInstance,
   getDraft,
   getInstance,
+  getMessages,
   listInstances,
   saveDraft,
+  saveMessages,
 } from './config-service.ts'
 import { exampleFilePath, getTemplate } from './template-registry.ts'
 
@@ -77,6 +80,20 @@ test('createInstanceFromConfig saves generated JSON without a seed file', () => 
 
 test('createInstanceFromConfig rejects invalid JSON', () => {
   assert.throws(() => createInstanceFromConfig('safi-root', { displayName: 'Nope' }), /required|must/i)
+})
+
+test('clearMessages empties stored chat turns', () => {
+  const instance = createInstance('safi-root', 'coffee')
+  try {
+    saveMessages(instance.id, [
+      { role: 'user', content: 'Hello' },
+      { role: 'assistant', content: 'Hi' },
+    ])
+    clearMessages(instance.id)
+    assert.deepEqual(getMessages(instance.id), [])
+  } finally {
+    deleteInstance(instance.id)
+  }
 })
 
 test('legacy instances without owner appear in list and claim on first access', () => {

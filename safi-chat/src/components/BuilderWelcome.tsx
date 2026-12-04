@@ -6,25 +6,25 @@ const starters = [
     icon: UtensilsCrossedIcon,
     title: 'Neighborhood restaurant',
     prompt:
-      'Build a website for a family-owned restaurant in Denver. Warm, welcoming tone. Include hours, menu highlights, reservations, and directions.',
+      'I run a family-owned restaurant in Denver. Warm, welcoming tone. We serve lunch and dinner with reservations.',
   },
   {
     icon: ScissorsIcon,
     title: 'Hair salon & spa',
     prompt:
-      'Create a site for a modern hair salon and spa in Atlanta. Premium but friendly. Services, pricing overview, booking CTA, and a short About section.',
+      'Modern hair salon and spa in Atlanta. Premium but friendly—we do cuts, color, and spa packages.',
   },
   {
     icon: WrenchIcon,
     title: 'Home services contractor',
     prompt:
-      'Website for a licensed HVAC and plumbing company serving suburban Chicago. Trust-focused copy, service area, emergency line, and customer reviews section.',
+      'Licensed HVAC and plumbing company serving suburban Chicago. We want trust-focused copy and an emergency line.',
   },
   {
     icon: Building2Icon,
     title: 'Professional practice',
     prompt:
-      'Site for a dental practice in Phoenix. Clean and reassuring. Insurance accepted, new patient info, team intro, and a clear phone number button.',
+      'Dental practice in Phoenix. Clean and reassuring—we accept major insurance and want new-patient info.',
   },
 ] as const
 
@@ -42,8 +42,8 @@ export function BuilderWelcome() {
           </span>
         </h1>
         <p className="text-muted-foreground mx-auto mt-3 max-w-md text-base leading-relaxed">
-          Share your business name, location, and what makes you different. I&apos;ll draft a live
-          preview you can refine in plain English.
+          Share your business name, location, and what makes you different. I&apos;ll ask a few quick
+          questions, then build when you say <span className="text-foreground font-medium">build it now</span>.
         </p>
       </div>
 
@@ -69,7 +69,8 @@ export function BuilderWelcome() {
       </div>
 
       <p className="text-muted-foreground text-center text-xs">
-        Or type your own brief below — include city, services, and how customers should contact you.
+        Or type your own brief below. When you&apos;re ready for a preview, say{' '}
+        <span className="text-foreground">build it now</span>.
       </p>
     </div>
   )
