@@ -1,0 +1,78 @@
+{
+  "appId": "roy-coffee",
+  "displayName": "Roy Coffee",
+  "subtitle": "The Best Coffee in Kolkata",
+  "palette": {
+    "primary": "pink",
+    "background": "green"
+  },
+  "intro": "Roy Coffee specializes in offering only the finest coffee to our customers in Kolkata.",
+  "about": "Welcome to Roy Coffee, a cozy spot where coffee lovers can indulge in their passion for this beloved beverage. Our dedicated team ensures that every cup is brewed to perfection, using only the best beans sourced from around the world.",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Our Offerings",
+      "href": "#offerings"
+    },
+    {
+      "label": "About Us",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "sections": {
+    "offerings": "Our Offerings",
+    "about": "About Us",
+    "contact": "Contact Us"
+  },
+  "highlights": [
+    {
+      "label": "Location",
+      "value": "Kolkata"
+    },
+    {
+      "label": "Offerings",
+      "value": "Only Coffee"
+    },
+    {
+      "label": "Freshly Brewed",
+      "value": "Every Cup Made to Order"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Espresso",
+      "detail": "Rich and bold shot of espresso brewed with high-quality beans."
+    },
+    {
+      "title": "Cappuccino",
+      "detail": "A delightful mix of espresso, steamed milk, and silky foam."
+    },
+    {
+      "title": "Latte",
+      "detail": "Smooth blend of espresso and steamed milk with a hint of sweetness."
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "contact@roycoffee.com",
+      "href": "mailto:contact@roycoffee.com"
+    },
+    {
+      "label": "Phone",
+      "value": "+91 98765 43210",
+      "href": "tel:+919876543210"
+    }
+  ],
+  "primaryAction": {
+    "label": "Order Now",
+    "href": "#offerings"
+  }
+}

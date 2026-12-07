@@ -18,7 +18,7 @@ import {
   workspaceDir,
   type TemplateDefinition,
 } from './template-registry.ts'
-import { validateConfig } from './validation.ts'
+import { normalizeConfigForSchema, validateConfig } from './validation.ts'
 
 const INSTANCE_DIR = 'instances'
 
@@ -180,7 +180,7 @@ export function createInstance(
   const seed = seedExample ?? template.defaultSeed
   assertSeedExample(seed, template)
 
-  const config = readExampleJson(template, seed)
+  const config = normalizeConfigForSchema(readExampleJson(template, seed))
   const validation = validateConfig(template, config)
   if (!validation.valid) {
     throw new Error(`Seed example failed validation: ${validation.errors.join('; ')}`)
@@ -239,7 +239,8 @@ export function createInstanceFromConfig(
   if (!template) {
     throw new Error(`Unknown template: ${templateId}`)
   }
-  const validation = validateConfig(template, config)
+  const prepared = normalizeConfigForSchema(config)
+  const validation = validateConfig(template, prepared)
   if (!validation.valid) {
     const message = validation.errors.join('; ')
     const err = new Error(message)
@@ -258,7 +259,7 @@ export function createInstanceFromConfig(
     ...(ownerId ? { ownerId } : {}),
   }
 
-  persistNewInstance(id, meta, template, config)
+  persistNewInstance(id, meta, template, prepared)
   return toRecord(meta, template)
 }
 
@@ -314,7 +315,8 @@ export function saveDraft(instanceId: string, config: unknown): InstanceRecord {
   }
   const meta = readMeta(instanceId)
   const template = requireTemplate(meta)
-  const validation = validateConfig(template, config)
+  const prepared = normalizeConfigForSchema(config)
+  const validation = validateConfig(template, prepared)
   if (!validation.valid) {
     const message = validation.errors.join('; ')
     const err = new Error(message)
@@ -323,10 +325,10 @@ export function saveDraft(instanceId: string, config: unknown): InstanceRecord {
   }
 
   const updated: InstanceMeta = { ...meta, updatedAt: new Date().toISOString() }
-  atomicWriteJsonFile(draftPath(instanceId), config)
+  atomicWriteJsonFile(draftPath(instanceId), prepared)
   atomicWriteJsonFile(metaPath(instanceId), updated)
-  materializeSpaWorkspace(template, instanceId, config)
-  syncDraftToPreview(template, instanceId, config)
+  materializeSpaWorkspace(template, instanceId, prepared)
+  syncDraftToPreview(template, instanceId, prepared)
 
   return toRecord(updated, template)
 }

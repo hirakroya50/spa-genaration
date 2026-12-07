@@ -76,6 +76,7 @@ When you do call create_spa_config, use a complete object that satisfies this JS
 ${schemaText(template)}
 Links must be #top, #offerings, #about, #contact, mailto:, or tel: only.
 primaryAction.href must be one of #top, #offerings, #about, #contact.
+For palette: primary is the main page background; secondary is for buttons and accents; tertiary is body text on that background. When they pick a color theme (red, pink, green, lavender, etc.), set primary to a soft tint of that color for the page, secondary to a stronger shade for buttons, and tertiary to readable contrasting text.
 After creating, briefly tell them the preview is ready and they can keep asking for changes.`
 }
 
@@ -92,6 +93,7 @@ When the user wants a change, call update_spa_config with a complete replacement
 The config MUST satisfy this JSON Schema:
 ${schemaText(template)}
 Links must be #top, #offerings, #about, #contact, mailto:, or tel: only.
+Palette: primary = page background, secondary = buttons/accents, tertiary = body text. On color changes, update all three so the preview background reflects their choice—not only buttons.
 If they are only chatting, answer without calling the tool.`
 }
 

@@ -129,6 +129,19 @@ Create a GitHub repository and push this folder as the project root.
   fs.writeFileSync(path.join(spaDir, 'README.md'), body, 'utf8')
 }
 
+const SYNCED_TEMPLATE_FILES = ['src/config.ts'] as const
+
+function syncTemplateSourceFiles(template: TemplateDefinition, spaDir: string): void {
+  for (const rel of SYNCED_TEMPLATE_FILES) {
+    const src = path.join(template.templateDir, rel)
+    const dest = path.join(spaDir, rel)
+    if (fs.existsSync(src)) {
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      fs.copyFileSync(src, dest)
+    }
+  }
+}
+
 function copyTemplateSource(template: TemplateDefinition, spaDir: string): void {
   fs.mkdirSync(spaDir, { recursive: true })
   fs.cpSync(template.templateDir, spaDir, {
@@ -161,6 +174,7 @@ export function materializeSpaWorkspace(
       atomicWriteJsonFile(packageJsonPath, pkg)
     }
     writeReadme(spaDir, displayNameFromConfig(config) ?? instanceId)
+    syncTemplateSourceFiles(template, spaDir)
   }
   writeSpaConfig(instanceId, config)
   return spaWorkspaceRelativePath(instanceId)
