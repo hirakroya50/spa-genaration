@@ -9,6 +9,7 @@ import express from 'express'
 import { backendRoot } from './lib/paths.ts'
 import { optionalAuth, requireAuth, type AuthedRequest } from './middleware/auth.ts'
 import { getAuthPublicConfig } from './services/auth-service.ts'
+import { createUserWithoutEmailVerification } from './services/auth-signup-service.ts'
 import { chatBuilder, chatEditInstance } from './services/ai-service.ts'
 import {
   assertInstanceAccess,
@@ -47,6 +48,28 @@ app.get('/api/health', (_req, res) => {
 
 app.get('/api/auth/config', (_req, res) => {
   res.json(getAuthPublicConfig())
+})
+
+app.post('/api/auth/signup', async (req, res) => {
+  const body = req.body
+  const record = body && typeof body === 'object' ? (body as Record<string, unknown>) : {}
+  const email = typeof record.email === 'string' ? record.email : ''
+  const password = typeof record.password === 'string' ? record.password : ''
+  const userMetadata =
+    record.userMetadata && typeof record.userMetadata === 'object'
+      ? (record.userMetadata as Record<string, unknown>)
+      : undefined
+
+  const result = await createUserWithoutEmailVerification({
+    email,
+    password,
+    ...(userMetadata ? { userMetadata } : {}),
+  })
+  if (!result.ok) {
+    res.status(result.status).json({ error: result.error })
+    return
+  }
+  res.status(204).end()
 })
 
 app.get('/api/templates', (_req, res) => {

@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useAuth } from '@/lib/auth'
+import { registerViaServer } from '@/lib/register'
 import { cn } from '@/lib/utils'
 
 const perks = [
@@ -24,7 +25,12 @@ function explain(message: string): string {
   if (/already registered|already been registered/i.test(message)) {
     return 'An account with that email already exists. Sign in instead.'
   }
-  if (/email not confirmed/i.test(message)) return 'Confirm your email, then sign in.'
+  if (/email not confirmed/i.test(message)) {
+    return 'Your account is not active yet. Try signing in again, or contact support.'
+  }
+  if (/failed to fetch|network/i.test(message)) {
+    return 'Could not reach the server. Check your connection and try again.'
+  }
   return message
 }
 
@@ -70,11 +76,11 @@ export function AuthDialog() {
         closeAuth()
         return
       }
-      const { error: signUpError } = await supabase.auth.signUp({
+      const registered = await registerViaServer({
         email: email.trim(),
         password,
       })
-      if (signUpError) throw signUpError
+      if (!registered.ok) throw new Error(registered.error)
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
