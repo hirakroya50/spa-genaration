@@ -94,5 +94,13 @@
   {
     "role": "assistant",
     "content": "I put together the site. Open the preview, then tell me what to change."
+  },
+  {
+    "role": "user",
+    "content": "can you color red to light blue"
+  },
+  {
+    "role": "assistant",
+    "content": "The model did not include a configuration."
   }
 ]

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Hirak Coffee",
+  "business": "hirak-coffee",
+  "landing": {
+    "headline": "Good Coffee",
+    "subheadline": "The best cold coffee experience",
+    "sections": [
+      {
+        "id": "welcome",
+        "title": "Welcome to Hirak Coffee",
+        "body": "Enjoy our refreshing range of cold coffees made just for you!"
+      },
+      {
+        "id": "menu",
+        "title": "Our Menu",
+        "body": "Explore our delicious variety of cold coffee options."
+      }
+    ],
+    "call_to_action": {
+      "label": "Order Now"
+    }
+  },
+  "order": {
+    "item": {
+      "name": "Cold Coffee",
+      "description": "Chill out with our delicious cold coffee options."
+    },
+    "asks": [
+      "name",
+      "email",
+      "phone"
+    ],
+    "payment": {
+      "provider": "stripe",
+      "mode": "test",
+      "amount_minor": 500,
+      "currency": "usd"
+    }
+  },
+  "consent": {
+    "provider": "c15t",
+    "ask_before_anything": true,
+    "categories": [
+      "necessary",
+      "analytics"
+    ]
+  },
+  "analytics": {
+    "send_to": [
+      "umami",
+      "clickhouse"
+    ],
+    "after_consent_only": true
+  },
+  "performance": {
+    "min_mobile_score": 95
+  },
+  "branding": {
+    "palette": {
+      "primary": "#ffeb3b",
+      "secondary": "#ff9800",
+      "tertiary": "#000000"
+    }
+  },
+  "links": {
+    "orderingApp": "http://localhost:5173/?example=inst-0fccd89a479b",
+    "landing": "http://localhost:4321/?site=inst-0fccd89a479b"
+  }
+}

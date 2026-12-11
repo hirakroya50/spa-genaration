@@ -1,34 +1,40 @@
 {
   "schema_version": "1.0.0",
-  "name": "hirak",
-  "business": "hirak",
+  "name": "Hirak Coffee",
+  "business": "hirak-coffee",
   "landing": {
-    "headline": "Experience Exceptional Hair Care in a Welcoming Atmosphere",
-    "subheadline": "good envriment and good experience peroples",
+    "headline": "Good Coffee",
+    "subheadline": "The best cold coffee experience",
     "sections": [
       {
-        "id": "introduction",
-        "title": "Welcome to Hirak",
-        "body": "At Hirak, we offer premium hair cutting, coloring, and spa packages. Our mission is to provide a friendly and inviting environment where you can enjoy a day of pampering."
+        "id": "welcome",
+        "title": "Welcome to Hirak Coffee",
+        "body": "Enjoy our refreshing range of cold coffees made just for you!"
+      },
+      {
+        "id": "menu",
+        "title": "Our Menu",
+        "body": "Explore our delicious variety of cold coffee options."
       }
     ],
     "call_to_action": {
-      "label": "Book Your Appointment"
+      "label": "Order Now"
     }
   },
   "order": {
     "item": {
-      "name": "Hair Cutting",
-      "description": "A refreshing and stylish hair cut to make you look and feel your best."
+      "name": "Cold Coffee",
+      "description": "Chill out with our delicious cold coffee options."
     },
     "asks": [
       "name",
-      "email"
+      "email",
+      "phone"
     ],
     "payment": {
       "provider": "stripe",
       "mode": "test",
-      "amount_minor": 1000,
+      "amount_minor": 500,
       "currency": "usd"
     }
   },
@@ -36,7 +42,8 @@
     "provider": "c15t",
     "ask_before_anything": true,
     "categories": [
-      "necessary"
+      "necessary",
+      "analytics"
     ]
   },
   "analytics": {
@@ -51,13 +58,13 @@
   },
   "branding": {
     "palette": {
-      "primary": "red",
-      "secondary": "yellow",
-      "tertiary": "black"
+      "primary": "#ffeb3b",
+      "secondary": "#ff9800",
+      "tertiary": "#000000"
     }
   },
   "links": {
-    "orderingApp": "http://localhost:5173/?example=inst-3344070a9e76",
-    "landing": "http://localhost:4321/?site=inst-3344070a9e76"
+    "orderingApp": "http://localhost:5173/?example=inst-0fccd89a479b",
+    "landing": "http://localhost:4321/?site=inst-0fccd89a479b"
   }
 }
