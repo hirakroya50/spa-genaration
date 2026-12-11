@@ -176,21 +176,21 @@ function AuthDialogPanel({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   return (
     <div className="auth-dialog__panel hidden flex-col justify-between p-7 text-white sm:flex">
       <div>
-        <p className="text-xs font-semibold tracking-[0.2em] text-blue-100 uppercase">SAFI Studio</p>
+        <p className="text-xs font-semibold tracking-[0.22em] text-amber-200 uppercase">SAFI Studio</p>
         <h2 className="mt-4 text-2xl leading-snug font-semibold text-balance">
           {mode === 'sign-in'
             ? 'Your projects and previews are waiting.'
             : 'Launch a site you’re proud to share.'}
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-blue-100/90">
+        <p className="mt-3 text-sm leading-relaxed text-stone-200/90">
           Built for restaurants, salons, contractors, and practices across the US—professional copy and
           layout without an agency retainer.
         </p>
       </div>
       <ul className="mt-8 space-y-3">
         {perks.map((perk) => (
-          <li key={perk} className="flex items-start gap-2.5 text-sm text-blue-50/95">
-            <CheckIcon className="mt-0.5 size-4 shrink-0 text-emerald-300" aria-hidden />
+          <li key={perk} className="flex items-start gap-2.5 text-sm text-stone-100">
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden />
             {perk}
           </li>
         ))}

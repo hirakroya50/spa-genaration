@@ -32,7 +32,7 @@ function initialsFromEmail(email: string): string {
 function BrandMark({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-xl text-sm font-bold shadow-sm">
+      <span className="bg-sidebar-primary text-sidebar-primary-foreground flex size-9 items-center justify-center rounded-sm font-serif text-base font-semibold shadow-[3px_3px_0_oklch(0.48_0.14_42)]">
         S
       </span>
       {!compact ? (
@@ -102,7 +102,7 @@ export function Sidebar({
 
       <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-auto px-2 py-1">
         {filtered.length === 0 ? (
-          <div className="text-muted-foreground mx-2 mt-6 rounded-xl border border-dashed px-4 py-8 text-center">
+          <div className="text-muted-foreground mx-2 mt-6 rounded-sm border border-dashed px-4 py-8 text-center">
             <SparklesIcon className="text-primary/60 mx-auto size-8" aria-hidden />
             <p className="mt-3 text-sm font-medium text-foreground">No projects yet</p>
             <p className="mt-1 text-xs leading-relaxed">
@@ -116,7 +116,7 @@ export function Sidebar({
               type="button"
               onClick={() => onOpen(item.id)}
               className={cn(
-                'hover:bg-sidebar-accent/80 rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+                'hover:bg-sidebar-accent/80 rounded-sm border border-transparent px-3 py-2.5 text-left text-sm transition-colors',
                 activeId === item.id && 'bg-sidebar-accent ring-primary/15 shadow-sm ring-1',
               )}
             >

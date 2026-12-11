@@ -40,7 +40,7 @@ export function LandingProductDemo() {
             <br />
             Skip the line.
           </p>
-          <span className="landing-demo__phone-cta mt-2 inline-block rounded-full px-2 py-0.5 text-[7px] font-bold text-violet-950">
+          <span className="landing-demo__phone-cta mt-2 inline-block px-2 py-0.5 text-[7px] font-bold text-[oklch(0.22_0.04_255)]">
             Menu →
           </span>
         </div>
@@ -53,7 +53,7 @@ function ChatPanelMock() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="landing-demo__chat-header">
-        <SparklesIcon className="size-3 text-violet-500" />
+        <SparklesIcon className="size-3 text-[oklch(0.48_0.14_42)]" />
         <span>Chat with Safi</span>
       </div>
 
@@ -97,7 +97,7 @@ function SitePreviewMock() {
       </div>
 
       <div className="landing-demo__site-hero">
-        <p className="text-[8px] font-semibold tracking-[0.2em] text-fuchsia-200 uppercase">
+        <p className="text-[8px] font-semibold tracking-[0.2em] text-amber-200 uppercase">
           Austin · Open now
         </p>
         <h3 className="mt-1 max-w-[14ch] text-lg leading-[1.1] font-bold tracking-tight text-white">

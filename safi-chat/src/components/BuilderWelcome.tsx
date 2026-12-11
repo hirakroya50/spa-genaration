@@ -32,14 +32,12 @@ export function BuilderWelcome() {
   return (
     <div className="builder-welcome aui-thread-welcome-root mb-6 flex flex-col gap-8 px-2">
       <div className="mx-auto max-w-xl text-center">
-        <p className="text-xs font-bold tracking-[0.25em] text-violet-600 uppercase">
+        <p className="text-xs font-bold tracking-[0.28em] text-primary uppercase">
           Your workspace
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance md:text-4xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance md:text-5xl">
           Let&apos;s build something{' '}
-          <span className="bg-gradient-to-r from-violet-600 to-fuchsia-500 bg-clip-text text-transparent">
-            worth sharing
-          </span>
+          <span className="text-primary italic">worth sharing</span>
         </h1>
         <p className="text-muted-foreground mx-auto mt-3 max-w-md text-base leading-relaxed">
           Share your business name, location, and what makes you different. I&apos;ll ask a few quick
@@ -55,7 +53,7 @@ export function BuilderWelcome() {
             send
             className="builder-welcome__starter group flex gap-3 border border-border/80 p-4 text-left focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none"
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/15 to-fuchsia-500/10 text-violet-600">
+            <span className="bg-foreground text-primary-foreground flex size-11 shrink-0 items-center justify-center rounded-sm">
               <item.icon className="size-5" aria-hidden />
             </span>
             <span className="min-w-0 flex-1">

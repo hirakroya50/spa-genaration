@@ -132,7 +132,7 @@ export default function App() {
   if (!ready) {
     return (
       <div className="builder-boot flex h-screen flex-col items-center justify-center gap-4">
-        <span className="bg-primary text-primary-foreground flex size-12 items-center justify-center rounded-2xl text-lg font-bold shadow-lg">
+        <span className="flex size-12 items-center justify-center rounded-sm bg-[oklch(0.68_0.14_55)] font-serif text-xl font-semibold text-[oklch(0.2_0.04_255)] shadow-[4px_4px_0_oklch(0.48_0.14_42)]">
           S
         </span>
         <Loader2Icon className="text-muted-foreground size-5 animate-spin" aria-label="Loading" />
@@ -191,7 +191,7 @@ export default function App() {
                   />
                   <button
                     type="button"
-                    className="text-primary hover:text-primary/80 rounded-lg border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-medium transition-colors"
+                    className="rounded-sm border-2 border-foreground bg-card px-3 py-1.5 text-xs font-semibold tracking-wide uppercase transition-colors hover:bg-accent"
                     onClick={() => setPreviewOpen((value) => !value)}
                   >
                     {previewOpen ? 'Hide preview' : 'Show preview'}
@@ -231,7 +231,7 @@ export default function App() {
         {status ? (
           <p
             role="status"
-            className="text-foreground fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border bg-card px-4 py-2 text-xs shadow-lg"
+            className="text-foreground fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-sm border-2 border-foreground bg-card px-4 py-2 text-xs font-medium shadow-[4px_4px_0_oklch(0.48_0.14_42)]"
           >
             {status}
           </p>

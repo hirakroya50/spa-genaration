@@ -155,11 +155,11 @@ export function PreviewPane({
 
       {open ? (
         <div className="flex min-h-0 flex-1 flex-col p-3">
-          <div className="preview-frame flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border shadow-inner">
+          <div className="preview-frame flex min-h-0 flex-1 flex-col overflow-hidden rounded-sm border-2">
             <div className="preview-frame__chrome flex items-center gap-2 border-b px-3 py-2">
-              <span className="size-2.5 rounded-full bg-red-400/90" aria-hidden />
-              <span className="size-2.5 rounded-full bg-amber-400/90" aria-hidden />
-              <span className="size-2.5 rounded-full bg-emerald-500/90" aria-hidden />
+              <span className="size-2 rounded-sm bg-amber-300" aria-hidden />
+              <span className="size-2 rounded-sm bg-orange-500" aria-hidden />
+              <span className="size-2 rounded-sm bg-stone-300" aria-hidden />
               <a
                 href={frameSrc || previewHref}
                 target="_blank"

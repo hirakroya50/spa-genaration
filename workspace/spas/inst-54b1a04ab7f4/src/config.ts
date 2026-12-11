@@ -1,13 +1,17 @@
 import type { CSSProperties } from 'react'
 
 export interface Palette {
+  /** Page background and base surfaces */
   primary: string
-  background: string
+  /** Buttons, accents, and brand highlights */
+  secondary: string
+  /** Main body text on the background */
+  tertiary: string
 }
 
 export interface NavLink {
   label: string
-  href: '#top' | '#offerings' | '#about' | '#contact'
+  href: '#top' | '#offerings' | '#about' | '#contact' | '#shop' | '#analytics'
 }
 
 export interface Highlight {
@@ -27,6 +31,17 @@ export interface ContactItem {
   href?: string
 }
 
+export interface SiteOrderConfig {
+  item: { name: string; description: string }
+  asks: string[]
+  payment: {
+    provider: 'stripe'
+    mode: 'test' | 'live'
+    amount_minor: number
+    currency: string
+  }
+}
+
 export interface InstanceConfig {
   appId: string
   displayName: string
@@ -44,17 +59,20 @@ export interface InstanceConfig {
   offerings: Offering[]
   contact: ContactItem[]
   primaryAction: NavLink
+  siteOrder?: SiteOrderConfig
+  consentRequired?: boolean
+  analyticsEnabled?: boolean
 }
 
-const PAGE_LINKS = ['#top', '#offerings', '#about', '#contact'] as const
+const PAGE_LINKS = ['#top', '#offerings', '#about', '#contact', '#shop', '#analytics'] as const
 const SAFE_HREF =
   /^(#(top|offerings|about|contact)|mailto:[^\s@]+@[^\s@]+\.[^\s@]+|tel:\+?[0-9][0-9().\- ]{2,20})$/
 
 const sample: InstanceConfig = {
-  appId: 'hearth-and-rye',
-  displayName: 'Hearth & Rye',
-  subtitle: 'Neighborhood coffee bar',
-  palette: { primary: '#F15A24', background: '#FFF6EE' },
+  appId: 'lotus-ai-works',
+  displayName: 'Lotus AI Works',
+  subtitle: 'Custom AI around your business',
+  palette: { primary: '#F4F7FB', secondary: '#0F766E', tertiary: '#1E293B' },
   intro:
     'Espresso roasted in small lots, a short pastry list, and a room quiet enough to stay awhile.',
   about:
@@ -142,7 +160,108 @@ export function monogram(name: string): string {
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase()
 }
 
+function defaultTertiaryForBase(base: string): string {
+  const rgb = parseColor(base)
+  if (!rgb) return '#2a241c'
+  return luminance(rgb) > 0.55 ? '#2a241c' : '#f3eee6'
+}
+
+function readPalette(palette: Record<string, unknown>): Palette {
+  const defaults = defaultConfig.palette
+  if (typeof palette.background === 'string' && palette.background.trim()) {
+    const base = text(palette.background, 40, defaults.primary)
+    const accent = text(palette.primary, 40, defaults.secondary)
+    return {
+      primary: base,
+      secondary: accent,
+      tertiary: text(palette.tertiary, 40, defaultTertiaryForBase(base)),
+    }
+  }
+  const base = text(palette.primary, 40, defaults.primary)
+  return {
+    primary: base,
+    secondary: text(palette.secondary, 40, defaults.secondary),
+    tertiary: text(palette.tertiary, 40, defaultTertiaryForBase(base)),
+  }
+}
+
+export function isSiteTemplateDocument(value: unknown): boolean {
+  return isRecord(value) && value.schema_version === '1.0.0' && isRecord(value.landing)
+}
+
+export function normalizeSiteTemplate(value: unknown): InstanceConfig {
+  const raw = isRecord(value) ? value : {}
+  const landing = isRecord(raw.landing) ? raw.landing : {}
+  const branding = isRecord(raw.branding) ? raw.branding : {}
+  const paletteRaw = isRecord(branding.palette) ? branding.palette : {}
+  const businessId = text(raw.business, 64, 'site')
+  const sections = Array.isArray(landing.sections)
+    ? landing.sections.flatMap((item) => {
+        if (!isRecord(item)) return []
+        const title = text(item.title, 60)
+        const detail = text(item.body, 180)
+        const meta = text(item.id, 32)
+        return title && detail ? [{ title, detail, ...(meta ? { meta } : {}) }] : []
+      })
+    : []
+  const cta = isRecord(landing.call_to_action) ? landing.call_to_action : {}
+  const order = isRecord(raw.order) ? raw.order : null
+  const payment = order && isRecord(order.payment) ? order.payment : null
+  const item = order && isRecord(order.item) ? order.item : null
+
+  return {
+    appId: businessId,
+    displayName: text(landing.headline, 80, text(raw.name, 80, defaultConfig.displayName)),
+    subtitle: text(landing.subheadline, 120, defaultConfig.subtitle),
+    palette: readPalette(
+      paletteRaw.primary
+        ? paletteRaw
+        : ({ ...defaultConfig.palette } as Record<string, unknown>),
+    ),
+    intro: text(landing.subheadline, 280, defaultConfig.intro),
+    about: sections[0]?.detail ?? text(landing.subheadline, 700, defaultConfig.about),
+    navigation: [
+      { label: 'Offer', href: '#offerings' },
+      { label: 'Order', href: '#shop' },
+      { label: 'About', href: '#about' },
+    ],
+    sections: { offerings: 'Offer', about: 'About', contact: 'Contact' },
+    highlights: [],
+    offerings: sections,
+    contact: [],
+    primaryAction: {
+      label: text(cta.label, 32, 'Order now'),
+      href: '#shop',
+    },
+    ...(order && item && payment
+      ? {
+          siteOrder: {
+            item: {
+              name: text(item.name, 120, 'Service'),
+              description: text(item.description, 500, ''),
+            },
+            asks: Array.isArray(order.asks)
+              ? order.asks.filter((ask): ask is string => typeof ask === 'string').slice(0, 5)
+              : [],
+            payment: {
+              provider: 'stripe',
+              mode: payment.mode === 'live' ? 'live' : 'test',
+              amount_minor:
+                typeof payment.amount_minor === 'number' ? payment.amount_minor : 100,
+              currency: text(payment.currency, 3, 'usd'),
+            },
+          },
+        }
+      : {}),
+    consentRequired: isRecord(raw.consent) ? raw.consent.ask_before_anything === true : false,
+    analyticsEnabled: isRecord(raw.analytics) ? raw.analytics.after_consent_only === true : false,
+  }
+}
+
 export function normalizeConfig(value: unknown): InstanceConfig {
+  if (isSiteTemplateDocument(value)) {
+    return normalizeSiteTemplate(value)
+  }
   const raw = isRecord(value) ? value : {}
   const palette = isRecord(raw.palette) ? raw.palette : {}
   const sectionRaw = isRecord(raw.sections) ? raw.sections : {}
@@ -193,10 +312,7 @@ export function normalizeConfig(value: unknown): InstanceConfig {
     appId: text(raw.appId, 64, defaultConfig.appId),
     displayName,
     subtitle,
-    palette: {
-      primary: text(palette.primary, 40, defaultConfig.palette.primary),
-      background: text(palette.background, 40, defaultConfig.palette.background),
-    },
+    palette: readPalette(palette),
     intro,
     about: text(raw.about, 700, intro),
     navigation: navigation.length
@@ -233,10 +349,13 @@ const NAMED: Record<string, RGB> = {
   black: { r: 0, g: 0, b: 0 },
   white: { r: 255, g: 255, b: 255 },
   navy: { r: 0, g: 0, b: 128 },
-  green: { r: 0, g: 128, b: 0 },
+  green: { r: 34, g: 197, b: 94 },
   brown: { r: 107, g: 62, b: 38 },
   gray: { r: 128, g: 128, b: 128 },
   grey: { r: 128, g: 128, b: 128 },
+  red: { r: 220, g: 38, b: 38 },
+  pink: { r: 255, g: 105, b: 180 },
+  lavender: { r: 230, g: 230, b: 250 },
 }
 
 function parseColor(input: string): RGB | null {
@@ -250,7 +369,9 @@ function parseColor(input: string): RGB | null {
       b: Number.parseInt(full.slice(4, 6), 16),
     }
   }
-  const rgb = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/)
+  const rgb = value.match(
+    /^rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})/,
+  )
   if (rgb) {
     return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) }
   }
@@ -270,21 +391,33 @@ function mix(base: RGB, target: RGB, amount: number): string {
   return `rgb(${blend(base.r, target.r)} ${blend(base.g, target.g)} ${blend(base.b, target.b)})`
 }
 
+function blendRgb(from: RGB, to: RGB, amount: number): RGB {
+  const blend = (a: number, b: number) => Math.round(a + (b - a) * amount)
+  return { r: blend(from.r, to.r), g: blend(from.g, to.g), b: blend(from.b, to.b) }
+}
+
+function rgba(color: RGB, alpha: number): string {
+  return `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha})`
+}
+
 export function themeVars(palette: Palette): CSSProperties {
-  const primary = parseColor(palette.primary) ?? { r: 241, g: 90, b: 36 }
-  const night = { r: 12, g: 11, b: 10 }
-  const paper = { r: 27, g: 25, b: 22 }
-  const onPrimary = luminance(primary) > 0.62 ? '#141210' : '#fffaf4'
+  const base = parseColor(palette.primary) ?? { r: 255, g: 246, b: 238 }
+  const accent = parseColor(palette.secondary) ?? { r: 241, g: 90, b: 36 }
+  const text =
+    parseColor(palette.tertiary) ??
+    parseColor(defaultTertiaryForBase(palette.primary)) ?? { r: 42, g: 36, b: 28 }
+  const muted = blendRgb(text, base, 0.45)
+  const onAccent = luminance(accent) > 0.62 ? '#141210' : '#fffaf4'
 
   return {
-    '--safi-primary': palette.primary,
-    '--safi-background': mix(night, primary, 0.08),
-    '--safi-on-background': '#f3eee6',
-    '--safi-muted': '#b7ad9f',
-    '--safi-on-primary': onPrimary,
-    '--safi-surface': mix(paper, primary, 0.1),
-    '--safi-line': `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.32)`,
-    '--safi-tint': `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.16)`,
-    '--safi-header': 'rgba(12, 11, 10, 0.78)',
+    '--safi-primary': palette.secondary,
+    '--safi-background': palette.primary,
+    '--safi-on-background': palette.tertiary,
+    '--safi-muted': `rgb(${muted.r} ${muted.g} ${muted.b})`,
+    '--safi-on-primary': onAccent,
+    '--safi-surface': mix(base, accent, 0.12),
+    '--safi-line': rgba(accent, 0.32),
+    '--safi-tint': rgba(accent, 0.16),
+    '--safi-header': rgba(base, 0.92),
   } as CSSProperties
 }

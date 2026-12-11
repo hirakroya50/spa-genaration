@@ -18,19 +18,19 @@ const steps = [
     icon: MessageSquareTextIcon,
     title: 'Describe your business',
     text: 'Who you help, what you charge, and the tone you want—like briefing a designer over coffee.',
-    accent: 'from-violet-500/20 to-fuchsia-500/10',
+    accent: 'bg-foreground text-primary-foreground',
   },
   {
     icon: SparklesIcon,
     title: 'Safi drafts your site',
     text: 'Headline, services, testimonials area, and a clear button to call or book—tuned for US customers.',
-    accent: 'from-fuchsia-500/20 to-cyan-500/10',
+    accent: 'bg-[oklch(0.48_0.14_42)] text-white',
   },
   {
     icon: TimerIcon,
     title: 'Go live when it feels right',
     text: 'Tweak copy in chat, watch the preview update, then publish through your workspace.',
-    accent: 'from-cyan-500/20 to-violet-500/10',
+    accent: 'bg-[oklch(0.78_0.14_75)] text-[oklch(0.22_0.04_255)]',
   },
 ] as const
 
@@ -76,15 +76,15 @@ export function LandingPage({
         <header className="landing-page__enter landing-page__nav flex h-[4.5rem] items-center justify-between gap-4">
           <LandingBrand />
           <nav className="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex" aria-label="Sections">
-            <a href="#how-it-works" className="hover:text-violet-700 transition-colors">
+            <a href="#how-it-works" className="hover:text-primary transition-colors">
               How it works
             </a>
-            <a href="#stories" className="hover:text-violet-700 transition-colors">
+            <a href="#stories" className="hover:text-primary transition-colors">
               Stories
             </a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
-            <Button type="button" variant="ghost" className="rounded-full text-zinc-600" onClick={onSignIn}>
+            <Button type="button" variant="ghost" className="rounded-sm text-zinc-700" onClick={onSignIn}>
               Log in
             </Button>
             <Button type="button" variant="gradient" size="lg" className="btn-gradient-shift" onClick={onSignUp}>
@@ -138,9 +138,9 @@ export function LandingPage({
                 {trustPoints.map((point) => (
                   <li
                     key={point}
-                    className="landing-page__trust flex items-start gap-2.5 rounded-2xl px-3 py-2 text-sm text-zinc-700"
+                    className="landing-page__trust flex items-start gap-2.5 px-3 py-2 text-sm text-zinc-800"
                   >
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-emerald-500" aria-hidden />
+                    <CheckIcon className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
                     {point}
                   </li>
                 ))}
@@ -184,7 +184,7 @@ export function LandingPage({
                 >
                   <span
                     className={cn(
-                      'flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br text-violet-600',
+                      'flex size-12 items-center justify-center rounded-sm',
                       step.accent,
                     )}
                   >
@@ -213,7 +213,7 @@ export function LandingPage({
                 >
                   <p className="text-base leading-relaxed text-zinc-800">&ldquo;{story.quote}&rdquo;</p>
                   <footer className="mt-6 flex items-center gap-3 border-t border-zinc-900/5 pt-5">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-bold text-white">
+                    <span className="bg-foreground text-primary-foreground flex size-10 items-center justify-center rounded-sm font-serif text-sm font-semibold">
                       {story.name[0]}
                     </span>
                     <div>
@@ -253,7 +253,7 @@ function LandingBrand() {
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="landing-page__enter mx-auto max-w-2xl text-center">
-      <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl">{title}</h2>
+      <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">{title}</h2>
       <p className="mt-4 text-base text-zinc-600">{subtitle}</p>
     </div>
   )
@@ -267,7 +267,7 @@ function CtaBand({
   onSignIn: () => void
 }) {
   return (
-    <div className="landing-page__cta overflow-hidden rounded-[2rem] px-6 py-14 text-center text-white sm:px-14 sm:py-16">
+    <div className="landing-page__cta overflow-hidden px-6 py-14 text-center text-white sm:px-14 sm:py-16">
       <SmartphoneIcon className="mx-auto size-11 opacity-95" aria-hidden />
       <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
         Ready to show up online for real?
@@ -281,7 +281,7 @@ function CtaBand({
           type="button"
           size="lg"
           variant="glass"
-          className="h-12 w-full border-white/30 bg-white text-violet-700 hover:bg-white/95 sm:w-auto"
+          className="h-12 w-full border-2 border-[oklch(0.78_0.14_75)] bg-[oklch(0.78_0.14_75)] text-[oklch(0.2_0.04_255)] hover:bg-[oklch(0.82_0.12_75)] sm:w-auto"
           onClick={onSignUp}
         >
           Create free account
