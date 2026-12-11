@@ -1,0 +1,152 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { loadSiteWithBusiness } from '../lib/loadSiteConfig'
+
+const siteParam = Astro.url.searchParams.get('site')
+const { site, business } = loadSiteWithBusiness(siteParam)
+
+const landing = (site.landing ?? {}) as Record<string, unknown>
+const branding = (site.branding ?? {}) as Record<string, unknown>
+const links = (site.links ?? {}) as Record<string, unknown>
+const consent = (site.consent ?? {}) as Record<string, unknown>
+const callToAction = (landing.call_to_action ?? {}) as Record<string, unknown>
+const contact = (business?.contact ?? null) as Record<string, unknown> | null
+
+const headline = String(landing.headline ?? site.name ?? 'Welcome')
+const subheadline = String(landing.subheadline ?? '')
+const rawSections = Array.isArray(landing.sections) ? landing.sections : []
+const sections = rawSections.map((section, index) => {
+  const item = (section && typeof section === 'object' ? section : {}) as Record<string, unknown>
+  return {
+    index: String(index + 1).padStart(2, '0'),
+    title: String(item.title ?? ''),
+    body: String(item.body ?? ''),
+  }
+})
+const orderUrl = typeof links.orderingApp === 'string' && links.orderingApp ? links.orderingApp : '#'
+const ctaLabel = typeof callToAction.label === 'string' && callToAction.label
+  ? callToAction.label
+  : 'Order now'
+const palette = (branding.palette ?? {}) as Record<string, string>
+const typography = (branding.typography ?? {}) as Record<string, string>
+const siteName = String(site.name ?? headline)
+const brandName = business && typeof business.name === 'string'
+  ? business.name
+  : siteName.replace(/\s+website$/i, '')
+const brandParts = brandName.split(/\s+/)
+const brandLead = brandParts.slice(0, -1).join(' ') || brandName
+const brandTail = brandParts.length > 1 ? brandParts[brandParts.length - 1] : ''
+const storyTitle = business && typeof business.summary === 'string' && business.summary
+  ? String(business.summary).split(/(?<=\.)\s+/)[0]
+  : headline
+const askConsent = consent.ask_before_anything === true
+
+const phone = contact && typeof contact.phone === 'string' ? contact.phone : ''
+const email = contact && typeof contact.email === 'string' ? contact.email : ''
+const address = contact && typeof contact.address === 'string' ? contact.address : ''
+const marqueeBits = [brandName, ...sections.map((s) => s.title)].filter(Boolean)
+const marqueeLoop = [...marqueeBits, ...marqueeBits, ...marqueeBits]
+---
+
+<SiteLayout title={siteName} palette={palette} typography={typography}>
+  <header class="site-header">
+    <span class="site-brand">{brandName}</span>
+    <a class="order-now" href={orderUrl}>Order now →</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="/images/hero.jpg"
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-brand">
+          {brandLead}{brandTail ? <> <span>{brandTail}</span></> : null}
+        </p>
+        <h1>{headline}</h1>
+        {subheadline ? <p class="lead">{subheadline}</p> : null}
+        <p class="hero-cta">
+          <a class="cta-button" href={orderUrl}>{ctaLabel}</a>
+          <a class="cta-ghost" href="#story">See how it works</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {marqueeLoop.map((bit) => <span>{bit}</span>)}
+      </div>
+    </div>
+
+    <section class="story" id="story" aria-label="Highlights">
+      <div class="story-head">
+        <p class="story-kicker">The playbook</p>
+        <h2>{storyTitle}</h2>
+      </div>
+      <ol class="story-list">
+        {sections.map((item) => (
+          <li class="story-item">
+            <span class="story-index" aria-hidden="true">{item.index}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {(phone || email || address) ? (
+      <section class="contact" aria-label="Contact">
+        <div class="contact-panel">
+          <h2>Talk to {brandName}</h2>
+          <ul>
+            {phone ? (
+              <li>
+                <span>Phone</span>
+                <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+              </li>
+            ) : null}
+            {email ? (
+              <li>
+                <span>Email</span>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+            ) : null}
+            {address ? (
+              <li>
+                <span>Address</span>
+                <span>{address}</span>
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      </section>
+    ) : null}
+  </main>
+
+  <footer class="site-footer">
+    <span>{brandName}</span>
+    <span>Demo landing · driven by site-config.json</span>
+  </footer>
+
+  {askConsent ? (
+    <div id="consent-backdrop" class="consent-backdrop" role="dialog" aria-labelledby="consent-title">
+      <div class="consent-dialog">
+        <h2 id="consent-title">Privacy choices</h2>
+        <p>We use necessary cookies to run the site and optional analytics to improve it. You can change this later.</p>
+        <div class="consent-actions">
+          <button type="button" class="btn" data-consent="no">Decline analytics</button>
+          <button type="button" class="btn btn-primary" data-consent="yes">Allow analytics</button>
+        </div>
+      </div>
+    </div>
+  ) : null}
+</SiteLayout>

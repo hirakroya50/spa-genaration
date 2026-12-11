@@ -18,17 +18,18 @@ import {
 import { exampleFilePath, getTemplate } from './template-registry.ts'
 
 test('createInstance copies seed into workspace and preview examples', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
     assert.match(instance.id, /^inst-[a-z0-9]+$/)
-    const draft = getDraft(instance.id) as { displayName?: string }
+    const draft = getDraft(instance.id) as { name?: string; links?: { orderingApp?: string } }
     const seed = JSON.parse(
       fs.readFileSync(
-        new URL('../../../safi-root-template/examples/coffee.json', import.meta.url),
+        new URL('../../../safi-root-template/examples/lotus-website.json', import.meta.url),
         'utf8',
       ),
-    ) as { displayName: string }
-    assert.equal(draft.displayName, seed.displayName)
+    ) as { name: string }
+    assert.equal(draft.name, seed.name)
+    assert.ok(draft.links?.orderingApp?.includes(instance.id))
     const template = getTemplate('safi-root')
     assert.ok(template)
     assert.equal(fs.existsSync(exampleFilePath(template, instance.id)), true)
@@ -42,11 +43,11 @@ test('createInstance copies seed into workspace and preview examples', () => {
 })
 
 test('saveDraft rejects invalid configuration', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
-    assert.throws(() => saveDraft(instance.id, { displayName: 1 }), /invalid|must/i)
-    const draft = getDraft(instance.id) as { displayName: string }
-    assert.equal(typeof draft.displayName, 'string')
+    assert.throws(() => saveDraft(instance.id, { name: 1 }), /invalid|must/i)
+    const draft = getDraft(instance.id) as { name: string }
+    assert.equal(typeof draft.name, 'string')
   } finally {
     deleteInstance(instance.id)
   }
@@ -63,27 +64,33 @@ test('unknown template cannot create an instance', () => {
 test('createInstanceFromConfig saves generated JSON without a seed file', () => {
   const seed = JSON.parse(
     fs.readFileSync(
-      new URL('../../../safi-root-template/examples/coffee.json', import.meta.url),
+      new URL('../../../safi-root-template/examples/lotus-website.json', import.meta.url),
       'utf8',
     ),
-  ) as { displayName: string; appId: string }
-  const config = { ...seed, displayName: 'Generated Bakery', appId: 'generated-bakery' }
+  ) as { name: string }
+  const lotus = seed as { landing: { headline: string } & Record<string, unknown> }
+  const config = {
+    ...seed,
+    name: 'Generated Bakery Site',
+    landing: { ...lotus.landing, headline: 'Generated Bakery' },
+  }
   const instance = createInstanceFromConfig('safi-root', config)
   try {
     assert.equal(instance.seedExample, 'generated')
     assert.equal(instance.displayName, 'Generated Bakery')
-    assert.equal((getDraft(instance.id) as { displayName: string }).displayName, 'Generated Bakery')
+    const draft = getDraft(instance.id) as { name: string }
+    assert.equal(draft.name, 'Generated Bakery Site')
   } finally {
     deleteInstance(instance.id)
   }
 })
 
 test('createInstanceFromConfig rejects invalid JSON', () => {
-  assert.throws(() => createInstanceFromConfig('safi-root', { displayName: 'Nope' }), /required|must/i)
+  assert.throws(() => createInstanceFromConfig('safi-root', { name: 'Nope' }), /required|must/i)
 })
 
 test('clearMessages empties stored chat turns', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
     saveMessages(instance.id, [
       { role: 'user', content: 'Hello' },
@@ -97,7 +104,7 @@ test('clearMessages empties stored chat turns', () => {
 })
 
 test('legacy instances without owner appear in list and claim on first access', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
     assert.equal(listInstances('user-a').some((row) => row.id === instance.id), true)
     assertInstanceAccess(instance.id, 'user-a')

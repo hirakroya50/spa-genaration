@@ -1,13 +1,13 @@
 import fs from 'node:fs'
 
-import Ajv from 'ajv'
+import Ajv2020 from 'ajv/dist/2020.js'
 import type { ErrorObject } from 'ajv'
 import addFormats from 'ajv-formats'
 
 import { migrateLegacyPalette } from './palette-migration.ts'
 import type { TemplateDefinition } from './template-registry.ts'
 
-const ajv = new Ajv({ allErrors: true, strict: false })
+const ajv = new Ajv2020({ allErrors: true, strict: false })
 addFormats(ajv)
 
 const compilers = new Map<string, ReturnType<typeof ajv.compile>>()
@@ -15,7 +15,8 @@ const compilers = new Map<string, ReturnType<typeof ajv.compile>>()
 function compilerFor(template: TemplateDefinition) {
   let compile = compilers.get(template.id)
   if (!compile) {
-    const schema = JSON.parse(fs.readFileSync(template.schemaPath, 'utf8'))
+    const raw = JSON.parse(fs.readFileSync(template.schemaPath, 'utf8')) as Record<string, unknown>
+    const { $schema: _meta, $id: _id, ...schema } = raw
     compile = ajv.compile(schema)
     compilers.set(template.id, compile)
   }

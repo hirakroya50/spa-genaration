@@ -19,12 +19,12 @@ test('migrateLegacyPalette maps background to primary and old primary to seconda
   assert.equal(migrated.palette.tertiary, '#2a241c')
 })
 
-test('coffee seed validates after palette migration', () => {
+test('lotus-website seed validates after palette migration', () => {
   const template = getTemplate('safi-root')
   assert.ok(template)
   const seed = JSON.parse(
     fs.readFileSync(
-      new URL('../../../safi-root-template/examples/coffee.json', import.meta.url),
+      new URL('../../../safi-root-template/examples/lotus-website.json', import.meta.url),
       'utf8',
     ),
   )

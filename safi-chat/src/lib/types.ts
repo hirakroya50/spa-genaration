@@ -1,6 +1,7 @@
 export interface InstanceSummary {
   id: string
   previewUrl: string
+  landingPreviewUrl?: string
   displayName?: string
   updatedAt: string
   templateId: string

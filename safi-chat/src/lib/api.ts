@@ -63,7 +63,9 @@ export async function gitPush(instanceId: string): Promise<{ instance: InstanceS
 
 export async function previewStatus(instanceId: string): Promise<{
   ok: boolean
+  landingOk?: boolean
   devHint?: string
+  landingDevHint?: string
 }> {
   return api(`/api/instances/${instanceId}/preview-status`)
 }

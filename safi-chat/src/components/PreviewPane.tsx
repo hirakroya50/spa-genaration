@@ -51,13 +51,23 @@ export function PreviewPane({
     }
     try {
       const status = await previewStatus(instance.id)
-      if (!status.ok) {
-        setHealth(status.devHint || 'Preview server is not running.')
+      const primaryUrl = instance.landingPreviewUrl || instance.previewUrl
+      const landingOk = status.landingOk ?? status.ok
+      const spaOk = status.ok
+      if (!landingOk && !spaOk) {
+        const hint = [status.landingDevHint, status.devHint].filter(Boolean).join(' · ')
+        setHealth(hint || 'Preview servers are not running.')
         setFrameSrc('')
         return
       }
-      setHealth('')
-      const url = parsePreviewUrl(instance.previewUrl)
+      if (!landingOk && instance.landingPreviewUrl) {
+        setHealth(status.landingDevHint || 'Start the Astro landing dev server.')
+      } else if (!spaOk) {
+        setHealth(status.devHint || 'Start the React template dev server for Order now.')
+      } else {
+        setHealth('')
+      }
+      const url = parsePreviewUrl(primaryUrl)
       if (!url) {
         setFrameSrc('')
         return
@@ -75,8 +85,9 @@ export function PreviewPane({
 
   if (!instance) return null
 
-  const previewHref = previewOpenHref(instance.previewUrl)
-  const displayUrl = previewChromeLabel(instance.previewUrl)
+  const primaryPreview = instance.landingPreviewUrl || instance.previewUrl
+  const previewHref = previewOpenHref(primaryPreview)
+  const displayUrl = previewChromeLabel(primaryPreview)
   const openLinkTitle = health
     ? `Preview server is not running. ${health}`
     : 'Open preview in new tab'
@@ -91,6 +102,13 @@ export function PreviewPane({
           <p className="truncate text-sm font-medium">{instance.displayName || 'Your site'}</p>
         </div>
         <div className="flex shrink-0 gap-1">
+          {instance.previewUrl ? (
+            <Button type="button" variant="outline" size="sm" asChild>
+              <a href={previewOpenHref(instance.previewUrl)} target="_blank" rel="noopener noreferrer">
+                Ordering app
+              </a>
+            </Button>
+          ) : null}
           <Button type="button" variant="ghost" size="sm" onClick={() => void reload()}>
             <RefreshCwIcon className="size-3.5" />
             Reload

@@ -11,7 +11,7 @@ import {
 } from './spa-workspace-service.ts'
 
 test('createInstance copies React source, package.json, and site JSON', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
     const spaDir = spaWorkspaceDir(instance.id)
     assert.equal(fs.existsSync(path.join(spaDir, 'package.json')), true)
@@ -45,7 +45,7 @@ test('createInstance copies React source, package.json, and site JSON', () => {
 })
 
 test('saveDraft updates examples/site.json without recopying source', () => {
-  const instance = createInstance('safi-root', 'coffee')
+  const instance = createInstance('safi-root', 'lotus-website')
   try {
     const spaDir = spaWorkspaceDir(instance.id)
     const marker = path.join(spaDir, 'src', 'custom-marker.txt')
@@ -55,13 +55,16 @@ test('saveDraft updates examples/site.json without recopying source', () => {
       string,
       unknown
     >
-    draft.displayName = 'Updated Cafe Name'
+    draft.name = 'Updated Cafe Name'
+    if (draft.landing && typeof draft.landing === 'object') {
+      ;(draft.landing as Record<string, unknown>).headline = 'Updated Cafe Name'
+    }
     saveDraft(instance.id, draft)
 
     const site = JSON.parse(fs.readFileSync(spaConfigPath(instance.id), 'utf8')) as {
-      displayName: string
+      name: string
     }
-    assert.equal(site.displayName, 'Updated Cafe Name')
+    assert.equal(site.name, 'Updated Cafe Name')
     assert.equal(fs.readFileSync(marker, 'utf8'), 'keep-me')
   } finally {
     deleteInstance(instance.id)

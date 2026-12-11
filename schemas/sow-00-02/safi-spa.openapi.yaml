@@ -1,0 +1,378 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: Safi SPA Service
+  version: 1.0.0
+  summary: Create sites from Site Templates, record consent and analytics, and run Stripe-backed orders.
+  description: |
+    Copyright 2026 Lotus AI Works LLC. Proprietary and confidential.
+
+    Safi SPA builds a business landing page and ordering app from a registered Site Template.
+    It also calls the standard Instantiation Gateway (register_template, get_template,
+    register_instance, get_instance) using the caller's bearer token.
+
+    Rules:
+    - No secret, key, or password appears in a Template, site, event, or log.
+    - An order is paid only when Stripe confirms via confirm_payment with a valid signature.
+    - Nothing is collected before consent is answered; after "no", only consent.answered is stored.
+servers:
+  - url: /v1
+security:
+  - bearerAuth: []
+tags:
+  - name: Sites
+  - name: Consent
+  - name: Analytics
+  - name: Orders
+  - name: Stripe
+
+paths:
+  /sites:
+    post:
+      tags: [Sites]
+      operationId: create_site
+      summary: Build a site from a registered Template, publish it, and register an Instance.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSiteRequest'
+      responses:
+        '201':
+          description: Site created and published.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteRecord'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          description: Template not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                notFound:
+                  value:
+                    type: not-found
+                    title: The Template is not registered.
+                    status: 404
+        '422':
+          description: Template invalid or rule refused.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                notASiteTemplate:
+                  value:
+                    type: not-a-site-template
+                    title: The Template is not a Site Template or fails the schema.
+                    status: 422
+                tooSlow:
+                  value:
+                    type: too-slow
+                    title: The landing page mobile Lighthouse score is below the Template minimum.
+                    status: 422
+
+  /sites/{site_guid}:
+    get:
+      tags: [Sites]
+      operationId: get_site
+      summary: Read one site's address, Template, and published flag.
+      parameters:
+        - $ref: '#/components/parameters/SiteGuid'
+      responses:
+        '200':
+          description: Site record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteRecord'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/Problem'
+
+  /consent:
+    post:
+      tags: [Consent]
+      operationId: record_consent
+      summary: Record the visitor's yes or no to the consent ask.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecordConsentRequest'
+      responses:
+        '204':
+          description: Recorded.
+        '400':
+          $ref: '#/components/responses/Problem'
+
+  /collect:
+    post:
+      tags: [Analytics]
+      operationId: collect
+      summary: Receive one visit or order step after consent; write to ClickHouse.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectEventRequest'
+      responses:
+        '204':
+          description: Accepted.
+        '400':
+          $ref: '#/components/responses/Problem'
+
+  /orders:
+    post:
+      tags: [Orders]
+      operationId: start_order
+      summary: Save an order as started and return the Stripe payment page URL.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartOrderRequest'
+      responses:
+        '201':
+          description: Order started.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartOrderResponse'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '422':
+          description: Payment mode not supported.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                notSupported:
+                  value:
+                    type: not-supported
+                    title: Live Stripe mode is not supported in this SOW.
+                    status: 422
+
+  /orders/{order_guid}:
+    get:
+      tags: [Orders]
+      operationId: get_order
+      summary: Read one order's status.
+      parameters:
+        - $ref: '#/components/parameters/OrderGuid'
+      responses:
+        '200':
+          description: Order status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderRecord'
+        '404':
+          $ref: '#/components/responses/Problem'
+
+  /stripe/webhooks/payment:
+    post:
+      tags: [Stripe]
+      operationId: confirm_payment
+      summary: Stripe webhook; verify signature and mark order paid or refused.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Raw Stripe event payload.
+      responses:
+        '204':
+          description: Processed.
+        '400':
+          description: Invalid signature or payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '200':
+          description: Refused without changing order state.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 128
+    SiteGuid:
+      name: site_guid
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Guid'
+    OrderGuid:
+      name: order_guid
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Guid'
+
+  responses:
+    NotSignedIn:
+      description: Missing or invalid bearer token.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: not-signed-in
+            title: Sign in is required.
+            status: 401
+    Problem:
+      description: Refusal with a stable problem shape.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+  schemas:
+    Guid:
+      type: string
+      pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            required: [path, message]
+            properties:
+              path:
+                type: string
+              message:
+                type: string
+
+    CreateSiteRequest:
+      type: object
+      additionalProperties: false
+      required: [template_guid]
+      properties:
+        template_guid:
+          $ref: '#/components/schemas/Guid'
+
+    SiteRecord:
+      type: object
+      additionalProperties: false
+      required: [guid, template_guid, location, landing_location, published]
+      properties:
+        guid:
+          $ref: '#/components/schemas/Guid'
+        template_guid:
+          $ref: '#/components/schemas/Guid'
+        location:
+          type: string
+          format: uri
+          description: Ordering app URL.
+        landing_location:
+          type: string
+          format: uri
+          description: Astro landing page URL.
+        published:
+          type: boolean
+
+    RecordConsentRequest:
+      type: object
+      additionalProperties: false
+      required: [site_guid, given]
+      properties:
+        site_guid:
+          $ref: '#/components/schemas/Guid'
+        given:
+          type: boolean
+
+    CollectEventRequest:
+      type: object
+      additionalProperties: false
+      required: [name, instance_guid, data]
+      properties:
+        name:
+          type: string
+          enum: [page.viewed, order.started, order.paid, consent.answered]
+        instance_guid:
+          type: string
+        data:
+          type: object
+          additionalProperties:
+            type: [string, number, boolean, 'null']
+
+    StartOrderRequest:
+      type: object
+      additionalProperties: false
+      required: [site_guid, answers]
+      properties:
+        site_guid:
+          $ref: '#/components/schemas/Guid'
+        answers:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 500
+
+    StartOrderResponse:
+      type: object
+      additionalProperties: false
+      required: [order_guid, payment_url]
+      properties:
+        order_guid:
+          $ref: '#/components/schemas/Guid'
+        payment_url:
+          type: string
+          format: uri
+
+    OrderRecord:
+      type: object
+      additionalProperties: false
+      required: [order_guid, status]
+      properties:
+        order_guid:
+          $ref: '#/components/schemas/Guid'
+        status:
+          type: string
+          enum: [started, paid, refused]
+        amount_minor:
+          type: integer
+        currency:
+          type: string

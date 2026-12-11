@@ -18,8 +18,10 @@ export interface TemplateDefinition {
   name: string
   templateDir: string
   examplesDir: string
+  landingDir: string
   schemaPath: string
   previewPort: number
+  landingPreviewPort: number
   defaultSeed: string
   examples: string[]
 }
@@ -52,9 +54,11 @@ const definitions: TemplateDefinition[] = [
       '..',
       'examples',
     ),
-    schemaPath: resolveRepoPath('safi-root-template/schemas/instance-config.schema.json'),
+    landingDir: envPath('ASTRO_LANDING_DIR', 'astro-landing-page'),
+    schemaPath: resolveRepoPath('schemas/sow-00-02/site-template.schema.json'),
     previewPort: 5173,
-    defaultSeed: 'coffee',
+    landingPreviewPort: 4321,
+    defaultSeed: 'lotus-website',
     examples: [],
   },
   {
@@ -66,8 +70,10 @@ const definitions: TemplateDefinition[] = [
       '..',
       'examples',
     ),
+    landingDir: envPath('ASTRO_LANDING_DIR', 'astro-landing-page'),
     schemaPath: resolveRepoPath('kolkata-coffee-temp/schemas/instance-config.schema.json'),
     previewPort: 5183,
+    landingPreviewPort: 4321,
     defaultSeed: 'coffee',
     examples: [],
   },
@@ -136,6 +142,29 @@ export function previewProbeOrigin(template: TemplateDefinition): string {
 export function previewUrl(template: TemplateDefinition, instanceId: string): string {
   assertSlug(instanceId, 'instance ID')
   return `${previewOrigin(template)}/?example=${instanceId}`
+}
+
+export function landingPreviewOrigin(template: TemplateDefinition): string {
+  const host = process.env.PREVIEW_HOST?.trim() || 'localhost'
+  return `http://${host}:${template.landingPreviewPort}`
+}
+
+export function landingPreviewProbeOrigin(template: TemplateDefinition): string {
+  const host =
+    process.env.PREVIEW_PROBE_HOST?.trim() ||
+    process.env.PREVIEW_HOST?.trim() ||
+    'localhost'
+  return `http://${host}:${template.landingPreviewPort}`
+}
+
+export function landingPreviewUrl(template: TemplateDefinition, instanceId: string): string {
+  assertSlug(instanceId, 'instance ID')
+  return `${landingPreviewOrigin(template)}/?site=${instanceId}`
+}
+
+export function landingInstanceJsonPath(template: TemplateDefinition, instanceId: string): string {
+  assertSlug(instanceId, 'instance ID')
+  return resolveUnderRoot(template.landingDir, `public/instances/${instanceId}.json`)
 }
 
 export function templateDevHint(template: TemplateDefinition): string {

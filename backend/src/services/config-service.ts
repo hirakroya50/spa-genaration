@@ -13,11 +13,17 @@ import {
   assertSeedExample,
   assertSlug,
   getTemplate,
+  landingPreviewUrl,
   previewUrl,
   readExampleJson,
   workspaceDir,
   type TemplateDefinition,
 } from './template-registry.ts'
+import {
+  displayNameFromConfig,
+  injectInstanceLinks,
+  stripInstanceLinks,
+} from './site-template.ts'
 import { normalizeConfigForSchema, validateConfig } from './validation.ts'
 
 const INSTANCE_DIR = 'instances'
@@ -42,6 +48,7 @@ export interface InstanceMeta {
 
 export interface InstanceRecord extends InstanceMeta {
   previewUrl: string
+  landingPreviewUrl: string
   displayName: string
   spaPath: string
 }
@@ -74,16 +81,29 @@ function messagesPath(instanceId: string): string {
 
 function displayNameFromDraft(instanceId: string): string {
   try {
-    const draft = JSON.parse(fs.readFileSync(draftPath(instanceId), 'utf8')) as {
-      displayName?: unknown
-    }
-    if (typeof draft.displayName === 'string' && draft.displayName.trim()) {
-      return draft.displayName
-    }
+    const draft = JSON.parse(fs.readFileSync(draftPath(instanceId), 'utf8'))
+    return displayNameFromConfig(draft, instanceId)
   } catch {
     /* ignore unreadable drafts */
   }
   return instanceId
+}
+
+function prepareDraftForSave(
+  template: TemplateDefinition,
+  instanceId: string,
+  config: unknown,
+): unknown {
+  const prepared = normalizeConfigForSchema(config)
+  const stripped = stripInstanceLinks(prepared)
+  const validation = validateConfig(template, stripped)
+  if (!validation.valid) {
+    const message = validation.errors.join('; ')
+    const err = new Error(message)
+    ;(err as Error & { status: number }).status = 400
+    throw err
+  }
+  return injectInstanceLinks(template, instanceId, stripped)
 }
 
 function newInstanceId(): string {
@@ -155,6 +175,7 @@ export function getInstance(instanceId: string): InstanceRecord | null {
   return {
     ...meta,
     previewUrl: previewUrl(template, instanceId),
+    landingPreviewUrl: landingPreviewUrl(template, instanceId),
     displayName: displayNameFromDraft(instanceId),
     spaPath: spaWorkspaceRelativePath(instanceId),
   }
@@ -180,13 +201,8 @@ export function createInstance(
   const seed = seedExample ?? template.defaultSeed
   assertSeedExample(seed, template)
 
-  const config = normalizeConfigForSchema(readExampleJson(template, seed))
-  const validation = validateConfig(template, config)
-  if (!validation.valid) {
-    throw new Error(`Seed example failed validation: ${validation.errors.join('; ')}`)
-  }
-
   const id = newInstanceId()
+  const config = prepareDraftForSave(template, id, readExampleJson(template, seed))
   const now = new Date().toISOString()
   const meta: InstanceMeta = {
     id,
@@ -225,6 +241,7 @@ function toRecord(meta: InstanceMeta, template: TemplateDefinition): InstanceRec
   return {
     ...meta,
     previewUrl: previewUrl(template, meta.id),
+    landingPreviewUrl: landingPreviewUrl(template, meta.id),
     displayName: displayNameFromDraft(meta.id),
     spaPath: spaWorkspaceRelativePath(meta.id),
   }
@@ -239,16 +256,9 @@ export function createInstanceFromConfig(
   if (!template) {
     throw new Error(`Unknown template: ${templateId}`)
   }
-  const prepared = normalizeConfigForSchema(config)
-  const validation = validateConfig(template, prepared)
-  if (!validation.valid) {
-    const message = validation.errors.join('; ')
-    const err = new Error(message)
-    ;(err as Error & { status: number }).status = 400
-    throw err
-  }
 
   const id = newInstanceId()
+  const prepared = prepareDraftForSave(template, id, config)
   const now = new Date().toISOString()
   const meta: InstanceMeta = {
     id,
@@ -315,14 +325,7 @@ export function saveDraft(instanceId: string, config: unknown): InstanceRecord {
   }
   const meta = readMeta(instanceId)
   const template = requireTemplate(meta)
-  const prepared = normalizeConfigForSchema(config)
-  const validation = validateConfig(template, prepared)
-  if (!validation.valid) {
-    const message = validation.errors.join('; ')
-    const err = new Error(message)
-    ;(err as Error & { status: number }).status = 400
-    throw err
-  }
+  const prepared = prepareDraftForSave(template, instanceId, config)
 
   const updated: InstanceMeta = { ...meta, updatedAt: new Date().toISOString() }
   atomicWriteJsonFile(draftPath(instanceId), prepared)

@@ -1,8 +1,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { repoRoot } from '../lib/paths.ts'
 import {
   exampleFilePath,
+  landingInstanceJsonPath,
+  landingPreviewOrigin,
+  landingPreviewProbeOrigin,
+  landingPreviewUrl,
   previewOrigin,
   previewProbeOrigin,
   previewUrl,
@@ -26,6 +31,12 @@ export function syncDraftToPreview(
 ): string {
   const target = exampleFilePath(template, instanceId)
   atomicWriteJson(target, config)
+  const landingTarget = landingInstanceJsonPath(template, instanceId)
+  atomicWriteJson(landingTarget, config)
+  const activeLanding = path.join(template.landingDir, 'public/site-config.json')
+  if (fs.existsSync(path.dirname(activeLanding))) {
+    atomicWriteJson(activeLanding, config)
+  }
   return target
 }
 
@@ -33,6 +44,10 @@ export function removePreviewFile(template: TemplateDefinition, instanceId: stri
   const target = exampleFilePath(template, instanceId)
   if (fs.existsSync(target)) {
     fs.unlinkSync(target)
+  }
+  const landingTarget = landingInstanceJsonPath(template, instanceId)
+  if (fs.existsSync(landingTarget)) {
+    fs.unlinkSync(landingTarget)
   }
 }
 
@@ -58,8 +73,12 @@ export async function probeOrigin(origin: string): Promise<boolean> {
 export interface PreviewHealth {
   ok: boolean
   origin: string
+  landingOk?: boolean
+  landingOrigin?: string
   previewUrl?: string
+  landingPreviewUrl?: string
   devHint: string
+  landingDevHint?: string
 }
 
 export async function checkPreviewHealth(
@@ -67,11 +86,20 @@ export async function checkPreviewHealth(
   instanceId?: string,
 ): Promise<PreviewHealth> {
   const origin = previewOrigin(template)
-  const ok = await probeOrigin(previewProbeOrigin(template))
+  const landingOrigin = landingPreviewOrigin(template)
+  const [ok, landingOk] = await Promise.all([
+    probeOrigin(previewProbeOrigin(template)),
+    probeOrigin(landingPreviewProbeOrigin(template)),
+  ])
+  const landingRelative = path.relative(repoRoot, template.landingDir) || 'astro-landing-page'
   return {
     ok,
     origin,
+    landingOk,
+    landingOrigin,
     ...(instanceId ? { previewUrl: previewUrl(template, instanceId) } : {}),
+    ...(instanceId ? { landingPreviewUrl: landingPreviewUrl(template, instanceId) } : {}),
     devHint: templateDevHint(template),
+    landingDevHint: `cd ${landingRelative || 'astro-landing-page'} && npm run dev`,
   }
 }

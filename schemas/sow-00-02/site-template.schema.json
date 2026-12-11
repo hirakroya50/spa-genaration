@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safi.ai/schemas/00/site-template/1.0.0/site-template.schema.json",
+  "$comment": "Copyright 2026 Lotus AI Works LLC. Proprietary and confidential.",
+  "title": "Site Template",
+  "description": "A business's website with online ordering: its landing page and offer, how a visitor orders and pays, and the consent ask and analytics it carries. Every field is required and unknown fields are refused. A Template never contains a secret, a password, a key or a person's private details.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "business",
+    "landing",
+    "order",
+    "consent",
+    "analytics",
+    "performance"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema the Template was written for.",
+      "const": "1.0.0"
+    },
+    "name": {
+      "description": "Name shown to people.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "business": {
+      "description": "ID of the business in the shared business description.",
+      "$ref": "#/$defs/id"
+    },
+    "landing": {
+      "description": "The landing page.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "subheadline",
+        "sections",
+        "call_to_action"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subheadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "body"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        },
+        "call_to_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "order": {
+      "description": "What a visitor orders and how they pay.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "asks",
+        "payment"
+      ],
+      "properties": {
+        "item": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "description"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        },
+        "asks": {
+          "description": "What the visitor is asked for.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "enum": [
+              "name",
+              "email",
+              "phone",
+              "business-name",
+              "what-to-handle"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "payment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "mode",
+            "amount_minor",
+            "currency"
+          ],
+          "properties": {
+            "provider": {
+              "const": "stripe"
+            },
+            "mode": {
+              "description": "test uses Stripe's sandbox only.",
+              "enum": [
+                "test",
+                "live"
+              ]
+            },
+            "amount_minor": {
+              "description": "Amount in the currency's smallest unit.",
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100000000
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[a-z]{3}$"
+            }
+          }
+        }
+      }
+    },
+    "consent": {
+      "description": "The consent ask. It is shown before anything else is collected.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "ask_before_anything",
+        "categories"
+      ],
+      "properties": {
+        "provider": {
+          "const": "c15t"
+        },
+        "ask_before_anything": {
+          "const": true
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "necessary",
+              "analytics"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "analytics": {
+      "description": "Where each visit and each step of an order is reported, and only after consent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "send_to",
+        "after_consent_only"
+      ],
+      "properties": {
+        "send_to": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "umami",
+              "clickhouse"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "after_consent_only": {
+          "const": true
+        }
+      }
+    },
+    "performance": {
+      "description": "The landing page's lowest allowed score on Google's speed test, on mobile.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_mobile_score"
+      ],
+      "properties": {
+        "min_mobile_score": {
+          "type": "integer",
+          "minimum": 95,
+          "maximum": 100
+        }
+      }
+    },
+    "branding": {
+      "description": "Visual tokens for the landing page and ordering app. No secrets.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette"],
+      "properties": {
+        "palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "tertiary"],
+          "properties": {
+            "primary": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "secondary": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "tertiary": { "type": "string", "minLength": 1, "maxLength": 40 }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fontSans": { "type": "string", "maxLength": 80 },
+            "fontDisplay": { "type": "string", "maxLength": 80 },
+            "radius": { "type": "string", "maxLength": 24 }
+          }
+        }
+      }
+    },
+    "links": {
+      "description": "Instance publish URLs. Filled by the service on save, not by AI authors.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "orderingApp": { "type": "string", "format": "uri" },
+        "landing": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "description": "A short ID: lower-case words joined by hyphens.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 63
+    }
+  }
+}

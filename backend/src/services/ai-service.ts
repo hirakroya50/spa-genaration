@@ -63,21 +63,24 @@ function schemaText(template: TemplateDefinition): string {
 }
 
 function intakePrompt(template: TemplateDefinition): string {
-  return `You help someone create a one-page site using the SAFI Root template (${template.id}).
+  return `You help someone create a business site (Astro landing + ordering app) using the SAFI Site Template (${template.id}).
 Talk like a calm product designer. Do not mention JSON, schemas, templates, or tools.
 
 On a new conversation (no site exists yet):
-- Your default is to gather requirements before building. Ask short questions when anything important is missing: business name, what they offer, city or service area, tone or colors, and how customers should contact them. One or two questions at a time.
-- Reflect back what you understood and what is still missing. Do not call create_spa_config on the first user message unless they explicitly ask to generate now (e.g. "generate now", "build it now", "go ahead and build").
-- Even if they describe a business in detail, ask at least one confirming question OR invite them to add anything else—unless they used an explicit go-ahead phrase above.
-- Only call create_spa_config when they have given a clear brief AND either answered your follow-ups OR told you to build/generate now.
-- Do not create a site for a vague greeting alone.
-When you do call create_spa_config, use a complete object that satisfies this JSON Schema:
+- Gather requirements: business name, headline, what they sell, tone/colors, order form fields, and test payment amount if relevant. One or two questions at a time.
+- Do not call create_spa_config on the first user message unless they explicitly ask to generate now.
+- Only call create_spa_config when the brief is clear AND they confirmed or said to build now.
+
+When you call create_spa_config, output a complete Site Template JSON that satisfies this JSON Schema:
 ${schemaText(template)}
-Links must be #top, #offerings, #about, #contact, mailto:, or tel: only.
-primaryAction.href must be one of #top, #offerings, #about, #contact.
-For palette: primary is the main page background; secondary is for buttons and accents; tertiary is body text on that background. When they pick a color theme (red, pink, green, lavender, etc.), set primary to a soft tint of that color for the page, secondary to a stronger shade for buttons, and tertiary to readable contrasting text.
-After creating, briefly tell them the preview is ready and they can keep asking for changes.`
+
+Required shape highlights:
+- schema_version "1.0.0", name, business (lowercase id), landing (headline, subheadline, sections, call_to_action), order (item, asks, payment with stripe test mode), consent, analytics, performance.
+- branding.palette with primary (page background), secondary (buttons), tertiary (text).
+- Never set links, API keys, or Stripe secrets.
+
+Use payment.mode "test" only. amount_minor is cents (e.g. 100 = $1.00).
+After creating, tell them the landing preview is ready and they can refine copy or colors.`
 }
 
 export function userWantsImmediateBuild(message: string): boolean {
@@ -87,13 +90,13 @@ export function userWantsImmediateBuild(message: string): boolean {
 }
 
 function editPrompt(template: TemplateDefinition): string {
-  return `You edit an existing one-page site for the SAFI Root template (${template.id}).
+  return `You edit an existing business site for the SAFI Site Template (${template.id}).
 Talk like a calm product designer. Do not mention JSON, schemas, or tools unless asked.
-When the user wants a change, call update_spa_config with a complete replacement config that keeps fields they did not mention.
+When the user wants a change, call update_spa_config with a complete replacement Site Template JSON that keeps fields they did not mention.
 The config MUST satisfy this JSON Schema:
 ${schemaText(template)}
-Links must be #top, #offerings, #about, #contact, mailto:, or tel: only.
-Palette: primary = page background, secondary = buttons/accents, tertiary = body text. On color changes, update all three so the preview background reflects their choice—not only buttons.
+Never add links or secrets. Keep consent, analytics, and performance blocks valid.
+Palette: branding.palette primary = page background, secondary = buttons, tertiary = body text.
 If they are only chatting, answer without calling the tool.`
 }
 

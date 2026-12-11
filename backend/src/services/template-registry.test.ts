@@ -12,6 +12,6 @@ test('generated instance slugs match inst- plus hex', () => {
 test('listTemplates omits generated instance json from seed examples', () => {
   const safi = listTemplates().find((item) => item.id === 'safi-root')
   assert.ok(safi)
-  assert.ok(safi.examples.includes('coffee'))
+  assert.ok(safi.examples.includes('lotus-website'))
   assert.ok(!safi.examples.some((slug) => isGeneratedInstanceSlug(slug)))
 })
