@@ -1,0 +1,34 @@
+[
+  {
+    "role": "user",
+    "content": "I run Bright Nest Cleaning, a home cleaning service in Austin, Texas. We help busy families with recurring weekly and biweekly house cleaning, deep cleans, and move-in/move-out cleaning. Tone is warm, trustworthy, and detail-obsessed. Phone (512) 555-0148. I want a React SPA customers can use to book, plus an Astro landing page. Ask anything you still need, then build both."
+  },
+  {
+    "role": "assistant",
+    "content": "It sounds like a great initiative! Let's first gather some details to ensure everything aligns with your vision. \n\nTo start, could you please provide a headline and a subheadline for the landing page? This will help communicate the essence of your service to visitors right away."
+  },
+  {
+    "role": "user",
+    "content": "Headline: A cleaner home, without losing your weekend. Subheadline: Bright Nest Cleaning keeps Austin homes fresh with recurring weekly and biweekly cleans, deep resets, and move-in/move-out care. Warm, trustworthy, detail-obsessed. Build it now — both the React SPA and the Astro landing page."
+  },
+  {
+    "role": "assistant",
+    "content": "I put together the site. Open the preview, then tell me what to change."
+  },
+  {
+    "role": "user",
+    "content": "Set the house cleaning price to $129 and show the phone (512) 555-0148 in the contact section. Update both the landing page and the ordering app."
+  },
+  {
+    "role": "assistant",
+    "content": "The model did not include a configuration."
+  },
+  {
+    "role": "user",
+    "content": "Change the headline to Come home to a clean house. Keep everything else the same."
+  },
+  {
+    "role": "assistant",
+    "content": "The model did not include a configuration."
+  }
+]

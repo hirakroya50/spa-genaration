@@ -1,51 +1,49 @@
 {
   "schema_version": "1.0.0",
-  "name": "Lotus AI Works website",
-  "business": "lotus-ai-works",
+  "name": "hirak",
+  "business": "hirak",
   "landing": {
-    "headline": "A custom AI service built around your business",
-    "subheadline": "Your customers reach it by email and phone. A named person at Lotus AI Works watches over it and steps in when needed.",
+    "headline": "Experience Exceptional Hair Care in a Welcoming Atmosphere",
+    "subheadline": "good envriment and good experience peroples",
     "sections": [
       {
-        "id": "own-cloud",
-        "title": "Your own cloud comes first",
-        "body": "Before anything is built, the customer is onboarded to their own cloud: an AWS account that the customer owns and grants Lotus AI Works access to. The service is built and runs there."
-      },
-      {
-        "id": "four-weeks",
-        "title": "Four weeks from start to running",
-        "body": "Delivery takes four weeks. Week 1 is consulting, when Lotus AI Works learns the business. Weeks 2 and 3 are building. Week 4 is deploying, and the service is running at the end of it."
-      },
-      {
-        "id": "first-consultation",
-        "title": "The first consultation is free",
-        "body": "The first consultation with Lotus AI Works is free."
+        "id": "introduction",
+        "title": "Welcome to Hirak",
+        "body": "At Hirak, we offer premium hair cutting, coloring, and spa packages. Our mission is to provide a friendly and inviting environment where you can enjoy a day of pampering."
       }
     ],
     "call_to_action": {
-      "label": "Start your service"
+      "label": "Book Your Appointment"
     }
   },
   "order": {
     "item": {
-      "name": "Start your custom AI service",
-      "description": "A test payment used to prove ordering. The real amount is not yet decided."
+      "name": "Hair Cutting",
+      "description": "A refreshing and stylish hair cut to make you look and feel your best."
     },
-    "asks": ["name", "email", "business-name", "what-to-handle"],
+    "asks": [
+      "name",
+      "email"
+    ],
     "payment": {
       "provider": "stripe",
       "mode": "test",
-      "amount_minor": 100,
+      "amount_minor": 1000,
       "currency": "usd"
     }
   },
   "consent": {
     "provider": "c15t",
     "ask_before_anything": true,
-    "categories": ["necessary", "analytics"]
+    "categories": [
+      "necessary"
+    ]
   },
   "analytics": {
-    "send_to": ["umami", "clickhouse"],
+    "send_to": [
+      "umami",
+      "clickhouse"
+    ],
     "after_consent_only": true
   },
   "performance": {
@@ -53,18 +51,13 @@
   },
   "branding": {
     "palette": {
-      "primary": "#0B0D10",
-      "secondary": "#D6FF3C",
-      "tertiary": "#F4F6F8"
-    },
-    "typography": {
-      "fontSans": "Space Grotesk",
-      "fontDisplay": "Syne",
-      "radius": "6px"
+      "primary": "red",
+      "secondary": "yellow",
+      "tertiary": "black"
     }
   },
   "links": {
-    "orderingApp": "http://localhost:5173/",
-    "landing": "http://localhost:4321/"
+    "orderingApp": "http://localhost:5173/?example=inst-3344070a9e76",
+    "landing": "http://localhost:4321/?site=inst-3344070a9e76"
   }
 }

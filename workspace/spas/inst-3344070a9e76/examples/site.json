@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "name": "hirak",
+  "business": "hirak",
+  "landing": {
+    "headline": "Experience Exceptional Hair Care in a Welcoming Atmosphere",
+    "subheadline": "good envriment and good experience peroples",
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "Welcome to Hirak",
+        "body": "At Hirak, we offer premium hair cutting, coloring, and spa packages. Our mission is to provide a friendly and inviting environment where you can enjoy a day of pampering."
+      }
+    ],
+    "call_to_action": {
+      "label": "Book Your Appointment"
+    }
+  },
+  "order": {
+    "item": {
+      "name": "Hair Cutting",
+      "description": "A refreshing and stylish hair cut to make you look and feel your best."
+    },
+    "asks": [
+      "name",
+      "email"
+    ],
+    "payment": {
+      "provider": "stripe",
+      "mode": "test",
+      "amount_minor": 1000,
+      "currency": "usd"
+    }
+  },
+  "consent": {
+    "provider": "c15t",
+    "ask_before_anything": true,
+    "categories": [
+      "necessary"
+    ]
+  },
+  "analytics": {
+    "send_to": [
+      "umami",
+      "clickhouse"
+    ],
+    "after_consent_only": true
+  },
+  "performance": {
+    "min_mobile_score": 95
+  },
+  "branding": {
+    "palette": {
+      "primary": "red",
+      "secondary": "yellow",
+      "tertiary": "black"
+    }
+  },
+  "links": {
+    "orderingApp": "http://localhost:5173/?example=inst-3344070a9e76",
+    "landing": "http://localhost:4321/?site=inst-3344070a9e76"
+  }
+}

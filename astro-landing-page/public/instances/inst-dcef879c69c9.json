@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Bright Nest Cleaning",
+  "business": "bright-nest-cleaning",
+  "landing": {
+    "headline": "A cleaner home, without losing your weekend",
+    "subheadline": "Bright Nest Cleaning keeps Austin homes fresh with recurring weekly and biweekly cleans, deep resets, and move-in/move-out care. Warm, trustworthy, detail-obsessed.",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "Welcome to Bright Nest Cleaning",
+        "body": "We understand that your time is valuable, and our goal is to provide a seamless cleaning experience that gives you back your weekends. Our dedicated team is committed to transforming your home into a sanctuary."
+      },
+      {
+        "id": "services",
+        "title": "Our Services",
+        "body": "We offer a range of cleaning services tailored to your needs, including recurring weekly and biweekly cleaning, one-time deep cleans, and thorough move-in/move-out services. Each service is customizable to fit your family's specific requirements."
+      },
+      {
+        "id": "why-choose-us",
+        "title": "Why Choose Us?",
+        "body": "At Bright Nest Cleaning, we pride ourselves on our attention to detail and customer satisfaction. Our trained professionals use eco-friendly products to ensure a safe and clean environment for you and your family."
+      },
+      {
+        "id": "contact",
+        "title": "Get in Touch",
+        "body": "Ready to enjoy a cleaner home? Reach out to us today to schedule your first cleaning or to ask any questions!"
+      }
+    ],
+    "call_to_action": {
+      "label": "Book Now"
+    }
+  },
+  "order": {
+    "item": {
+      "name": "House Cleaning Service",
+      "description": "Choose from weekly, biweekly, deep cleaning, or move-in/move-out cleaning services."
+    },
+    "asks": [
+      "name",
+      "email",
+      "phone",
+      "what-to-handle"
+    ],
+    "payment": {
+      "provider": "stripe",
+      "mode": "test",
+      "amount_minor": 1000,
+      "currency": "usd"
+    }
+  },
+  "consent": {
+    "provider": "c15t",
+    "ask_before_anything": true,
+    "categories": [
+      "necessary",
+      "analytics"
+    ]
+  },
+  "analytics": {
+    "send_to": [
+      "umami",
+      "clickhouse"
+    ],
+    "after_consent_only": true
+  },
+  "performance": {
+    "min_mobile_score": 95
+  },
+  "branding": {
+    "palette": {
+      "primary": "#f0f0f0",
+      "secondary": "#ff9700",
+      "tertiary": "#333333"
+    }
+  },
+  "links": {
+    "orderingApp": "http://localhost:5173/?example=inst-dcef879c69c9",
+    "landing": "http://localhost:4321/?site=inst-dcef879c69c9"
+  }
+}
